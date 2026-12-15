@@ -395,15 +395,11 @@ function renderLeaks() {
     container.classList.add('leak-grid');
     container.classList.remove('leak-timeline-host');
 
-    // Grid view with pagination
-    const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
-    if (currentPage > totalPages) currentPage = Math.max(1, totalPages);
-    const start = (currentPage - 1) * ITEMS_PER_PAGE;
-    const pageLeaks = filtered.slice(start, start + ITEMS_PER_PAGE);
-
-    container.innerHTML = pageLeaks.map(leak => buildLeakCard(leak, t)).join('');
+    // Grid view: show all cards (no pagination)
+    currentPage = 1;
+    container.innerHTML = filtered.map(leak => buildLeakCard(leak, t)).join('');
     setupEvidenceClickHandlers();
-    renderPagination(totalPages);
+    document.getElementById('paginationContainer').innerHTML = '';
     updateURL();
 }
 
