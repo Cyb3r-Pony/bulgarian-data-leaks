@@ -1797,7 +1797,7 @@ body.light .htl-scroll-hint { color: #5c6678; }
     margin: 40px 0 60px;
 }
 .stats-row .stats-section { margin: 0; padding: 30px 26px 32px; }
-.stats-row .sector-bar { grid-template-columns: 140px 1fr; gap: 12px; }
+.stats-row .sector-bar { grid-template-columns: 165px 1fr; gap: 12px; }
 @media (max-width: 1000px) {
     .stats-row { grid-template-columns: 1fr; margin: 40px 0 20px; }
     .stats-row .stats-section { margin-bottom: 0; }
