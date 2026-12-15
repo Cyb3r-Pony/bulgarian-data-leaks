@@ -434,7 +434,7 @@ const leaks = [
         threatActor: "RansomedVC [$15,000 ransom]",
         date: "2023-09-26",
         sourceUrl: "https://www.ransomware.live/id/ZWNjby5iZ0ByYW5zb21lZA==",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "districtshoes.bg",
@@ -444,7 +444,7 @@ const leaks = [
         threatActor: "RansomedVC [$15,000 ransom]",
         date: "2023-09-26",
         sourceUrl: "https://www.ransomware.live/id/ZGlzdHJpY3RzaG9lcy5iZ0ByYW5zb21lZA==",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "footshop.bg",
@@ -454,7 +454,7 @@ const leaks = [
         threatActor: "RansomedVC [$15,000 ransom]",
         date: "2023-09-26",
         sourceUrl: "https://www.ransomware.live/id/Zm9vdHNob3AuYmdAcmFuc29tZWQ=",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "mango.bg",
@@ -464,7 +464,7 @@ const leaks = [
         threatActor: "RansomedVC [$15,000 ransom]",
         date: "2023-09-26",
         sourceUrl: "https://www.ransomware.live/id/bWFuZ28uYmdAcmFuc29tZWQ=",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "bnm.bg",
@@ -474,7 +474,7 @@ const leaks = [
         threatActor: "RansomedVC [$14,000 ransom]",
         date: "2023-09-26",
         sourceUrl: "https://www.ransomware.live/id/Ym5tLmJnQHJhbnNvbWVk",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "Punto.bg",
@@ -484,7 +484,7 @@ const leaks = [
         threatActor: "RansomedVC [$30,000 ransom]",
         date: "2023-09-26",
         sourceUrl: "https://www.ransomware.live/id/UHVudG8uYmdAcmFuc29tZWQ=",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "Baumit Bulgaria",
@@ -504,7 +504,7 @@ const leaks = [
         threatActor: "RansomedVC [$50,000 ransom]",
         date: "2023-09-04",
         sourceUrl: "https://www.ransomware.live/id/U3dpcGUuYmdAcmFuc29tZWQ=",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "airelec.bg",
@@ -514,7 +514,7 @@ const leaks = [
         threatActor: "RansomedVC [$8,000 ransom]",
         date: "2023-09-09",
         sourceUrl: "https://www.ransomware.live/id/YWlyZWxlYy5iZ0ByYW5zb21lZA==",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "myshoes.bg",
@@ -524,7 +524,7 @@ const leaks = [
         threatActor: "RansomedVC [$15,000 ransom]",
         date: "2023-09-25",
         sourceUrl: "https://www.breachsense.com/breaches/myshoes-data-breach/",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "ardes.bg",
@@ -534,7 +534,7 @@ const leaks = [
         threatActor: "RansomedVC [$50,000 ransom]",
         date: "2023-09-25",
         sourceUrl: "https://www.ransomware.live/id/YXJkZXMuYmdAcmFuc29tZWQ=",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "popolo.bg",
@@ -544,7 +544,7 @@ const leaks = [
         threatActor: "RansomedVC [$15,000 ransom]",
         date: "2023-09-25",
         sourceUrl: "https://www.ransomware.live/id/cG9wb2xvLmJnQHJhbnNvbWVk",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "andrews.bg",
@@ -554,7 +554,7 @@ const leaks = [
         threatActor: "RansomedVC [$15,000 ransom]",
         date: "2023-09-25",
         sourceUrl: "https://www.ransomware.live/id/YW5kcmV3cy5iZ0ByYW5zb21lZA==",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "ebag.bg",
@@ -564,7 +564,7 @@ const leaks = [
         threatActor: "RansomedVC [$15,000 ransom]",
         date: "2023-09-25",
         sourceUrl: "https://www.ransomware.live/id/ZWJhZy5iZ0ByYW5zb21lZA==",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "Мениджмънт Бизнес Машин ООД - 900GB",
@@ -584,7 +584,7 @@ const leaks = [
         threatActor: "RaidForums member",
         date: "2021-08-28",
         sourceUrl: "https://www.breachsense.com/breaches/abv-bg/",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "audio-guide.bg",
@@ -594,7 +594,7 @@ const leaks = [
         threatActor: "RaidForums member",
         date: "2021-12-16",
         sourceUrl: "https://www.breachsense.com/breaches/audio-guide-bg/",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     },
     {
         name: "AutoCatalog.bg",
@@ -1968,14 +1968,14 @@ const leaks = [
         evidenceImages: ["images/systemsoft-bg.png"]
     },
     {
-        name: "inv.bg SaaS [customers invoices + internal docs]",
+        name: "Inv.bg",
         domain: "inv.bg",
         sector: "private",
         economicSector: "IT & Telecom",
-        threatActor: "AckLine",
+        threatActor: "AckLine [Forum member]",
         date: "2026-11-28",
         sourceUrl: "https://pwnforums.st/Thread-DOCUMENTS-inv-bg-SasS-customers-invoises-internal-docs?pid=1541565#pid1541565",
-        evidenceImages: []
+        evidenceImages: ["images/inv.bg.png"]
     }
 
 ];
