@@ -229,7 +229,6 @@ function updateTranslations() {
     document.getElementById('headerEyebrow').textContent = t.headerEyebrow;
     document.getElementById('headerStatus').textContent = t.headerStatus;
     document.getElementById('description').textContent = t.description;
-    document.getElementById('poweredBy').textContent = t.poweredBy;
     document.getElementById('btnAll').textContent = t.btnAll;
     document.getElementById('btnPublic').textContent = t.btnPublic;
     document.getElementById('btnPrivate').textContent = t.btnPrivate;
