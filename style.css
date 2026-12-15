@@ -1723,6 +1723,24 @@ body.light .stats-toggle:hover { border-color: var(--red); color: var(--red); ba
 }
 .htl-col:hover .htl-leak-name { color: #cdd3dd; }
 
+.htl-extra { display: none; }
+.htl-leaks-list.expanded .htl-extra { display: flex; }
+.htl-more {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 3px 10px;
+    background: rgba(255,43,61,0.08);
+    border: 1px solid rgba(255,43,61,0.35);
+    border-radius: 12px;
+    color: var(--red);
+    font-family: 'Courier New', monospace;
+    font-size: 0.68em;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.htl-more:hover { background: rgba(255,43,61,0.18); }
+
 /* Scroll hint */
 .htl-scroll-hint {
     display: none; /* shown by JS/CSS on overflow */

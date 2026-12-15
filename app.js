@@ -476,11 +476,15 @@ function renderTimelineView(filtered, container, t) {
         const barH = maxCount ? Math.max(6, Math.round((g.leaks.length / maxCount) * BAR_MAX_PX)) : 6;
         const isBig = g.leaks.length === maxCount;
 
-        const leaksHtml = g.leaks.map(l => `
-            <div class="htl-leak-item">
+        const MAX_VISIBLE = 7;
+        const extra = g.leaks.length - MAX_VISIBLE;
+        const leaksHtml = g.leaks.map((l, i) => `
+            <div class="htl-leak-item${i >= MAX_VISIBLE ? ' htl-extra' : ''}">
                 <span class="htl-leak-dot sector-${l.sector}"></span>
                 <span class="htl-leak-name" title="${l.name}">${l.name}</span>
-            </div>`).join('');
+            </div>`).join('') + (extra > 0
+            ? `<button class="htl-more" onclick="toggleTimelineMore(this)" data-extra="${extra}">+ ${extra} more</button>`
+            : '');
 
         return `
         <div class="htl-col${isBig ? ' htl-col--peak' : ''}" data-key="${key}">
@@ -511,6 +515,12 @@ function renderTimelineView(filtered, container, t) {
                 <span>← scroll</span>
             </div>
         </div>`;
+}
+
+function toggleTimelineMore(btn) {
+    const list = btn.closest('.htl-leaks-list');
+    const open = list.classList.toggle('expanded');
+    btn.textContent = open ? 'Show less' : `+ ${btn.dataset.extra} more`;
 }
 
 function getLastUpdated() {

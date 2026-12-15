@@ -1963,6 +1963,16 @@ const leaks = [
         date: "2026-10-31",
         sourceUrl: "http://vexytsr3chimdz6siwaqi2lvxxwfkxvffkpwyanr2llequ2hkm56jvqd.onion/blog",
         evidenceImages: ["images/systemsoft-bg.png"]
+    },
+    {
+        name: "inv.bg SaaS [customers invoices + internal docs]",
+        domain: "inv.bg",
+        sector: "private",
+        economicSector: "IT & Telecom",
+        threatActor: "AckLine",
+        date: "2026-11-28",
+        sourceUrl: "https://pwnforums.st/Thread-DOCUMENTS-inv-bg-SasS-customers-invoises-internal-docs?pid=1541565#pid1541565",
+        evidenceImages: []
     }
 
 ];
