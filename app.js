@@ -1,4 +1,4 @@
-let currentLang = 'en';
+let currentLang = (function () { try { return localStorage.getItem('bgdl-lang') === 'bg' ? 'bg' : 'en'; } catch (e) { return 'en'; } })();
 let currentFilter = 'all';
 let searchQuery = '';
 let currentSort = 'date-desc';
@@ -53,7 +53,7 @@ const translations = {
         mainTitle: 'BULGARIAN DATA LEAKS',
         headerEyebrow: '// THREAT INTELLIGENCE DATABASE',
         headerStatus: 'LIVE MONITORING',
-        description: 'Tracking security breaches exposing personally identifiable information of Bulgarian citizens and confidential internal documents of organizations',
+        description: 'Searchable database of data leaks in Bulgaria — tracking breaches, ransomware victims and leaked databases that expose the personal data of Bulgarian citizens and the internal documents of organisations',
         poweredBy: 'Powered by Claude Sonnet 4.5 by Anthropic',
         btnAll: 'All Leaks',
         btnPublic: 'Public Sector',
@@ -106,13 +106,34 @@ const translations = {
         actorsTracked: 'actors tracked',
         topActor: 'Most active',
         unattributed: 'unattributed',
-        clickToSearch: 'Click to filter leaks'
+        clickToSearch: 'Click to filter leaks',
+        navLeaks: 'Leaks',
+        navStats: 'Statistics',
+        navAbout: 'About',
+        archived: 'Archived',
+        archivedTitle: 'Open the archived snapshot (archive.org)',
+        feedLink: 'Open data (JSON)',
+        footerNote: 'BG Data Leaks — for awareness, research and defence. See the Legal Disclaimer on the About page.',
+        statsPageEyebrow: '// STATISTICS',
+        statsPageTitle: 'LEAK STATISTICS',
+        statsPageSubtitle: 'Sectors, threat actors and breach activity across all tracked Bulgarian data leaks',
+        aboutEyebrow: '// ABOUT',
+        aboutTitle: 'ABOUT BG DATA LEAKS',
+        aboutSubtitle: 'A public, defensive threat-intelligence resource for Bulgaria',
+        purposeTitle: 'Our purpose',
+        purposeP1: 'BG Data Leaks exists to inform the Bulgarian cybersecurity community and to strengthen cyber threat intelligence (CTI) in the country. By collecting publicly reported breaches in one searchable database, we make it easier for security teams, researchers, journalists and students to see who is being targeted, by whom, and how.',
+        purposeP2: 'Visibility drives defence: organisations can check whether they or their suppliers have been exposed, analysts can spot trends across sectors and threat actors, and citizens can better understand the risks to their personal data.',
+        howTitle: 'How it works',
+        howText: 'Every entry is curated by hand from publicly visible sources such as ransomware leak sites, underground forums and news reports. Each card links to its original source, lists the threat actor, date and, where known, the number of records and the types of data exposed. The full dataset is available as an open JSON feed.',
+        contributeTitle: 'Contribute',
+        contributeText: 'Know about a leak that is missing, or spotted a mistake? Report it through our public form. Please share only public information about the incident, never the stolen data itself.',
+        contributeBtn: 'Report a leak'
     },
     bg: {
         mainTitle: 'ИЗТИЧАНЕ НА ДАННИ В БЪЛГАРИЯ',
         headerEyebrow: '// БАЗА ДАННИ ЗА КИБЕРЗАПЛАХИ',
         headerStatus: 'НАБЛЮДЕНИЕ НА ЖИВО',
-        description: 'Проследяване на нарушения на сигурността, водещи до изтичане на лична информация на български граждани и поверителни вътрешни документи на организации',
+        description: 'База данни с изтичания на данни в България — проследяване на пробиви, жертви на рансъмуер и изтекли бази данни, които разкриват личните данни на български граждани и вътрешни документи на организации',
         poweredBy: 'Създадено с Claude Sonnet 4.5 от Anthropic',
         btnAll: 'Всички Изтичания',
         btnPublic: 'Публичен Сектор',
@@ -165,7 +186,28 @@ const translations = {
         actorsTracked: 'проследени извършители',
         topActor: 'Най-активен',
         unattributed: 'без извършител',
-        clickToSearch: 'Кликни за филтриране'
+        clickToSearch: 'Кликни за филтриране',
+        navLeaks: 'Изтичания',
+        navStats: 'Статистика',
+        navAbout: 'За проекта',
+        archived: 'Архив',
+        archivedTitle: 'Отвори архивирано копие (archive.org)',
+        feedLink: 'Отворени данни (JSON)',
+        footerNote: 'BG Data Leaks — за осведоменост, изследвания и защита. Вижте правната декларация на страницата „За проекта“.',
+        statsPageEyebrow: '// СТАТИСТИКА',
+        statsPageTitle: 'СТАТИСТИКА НА ИЗТИЧАНИЯТА',
+        statsPageSubtitle: 'Сектори, извършители и активност на пробивите във всички проследени български изтичания',
+        aboutEyebrow: '// ЗА ПРОЕКТА',
+        aboutTitle: 'ЗА BG DATA LEAKS',
+        aboutSubtitle: 'Публичен защитен ресурс за киберзаплахи в България',
+        purposeTitle: 'Нашата цел',
+        purposeP1: 'BG Data Leaks съществува, за да информира българската общност по киберсигурност и да подобри разузнаването на киберзаплахи (CTI) у нас. Като събира публично съобщени пробиви в една база данни с търсене, проектът улеснява екипите по сигурност, изследователите, журналистите и студентите да видят кои са целите, кой стои зад атаките и как се случват.',
+        purposeP2: 'Прозрачността подпомага защитата: организациите могат да проверят дали те или техни доставчици са засегнати, анализаторите виждат тенденции по сектори и извършители, а гражданите по-добре разбират рисковете за личните си данни.',
+        howTitle: 'Как работи',
+        howText: 'Всеки запис се подготвя ръчно от публично достъпни източници — сайтове на рансъмуер групи, подземни форуми и новини. Всяка карта води към оригиналния източник и показва извършителя, датата и, когато е известно, броя записи и вида изложени данни. Целият набор от данни е достъпен като отворен JSON файл.',
+        contributeTitle: 'Участвай',
+        contributeText: 'Знаете за изтичане, което липсва, или сте открили грешка? Подайте сигнал чрез публичната форма. Моля, споделяйте само публична информация за инцидента, никога самите откраднати данни.',
+        contributeBtn: 'Подай изтичане'
     }
 };
 
@@ -251,53 +293,51 @@ function normalizeAndExpandSectors(rawSectorString) {
 
 function toggleLanguage() {
     currentLang = currentLang === 'en' ? 'bg' : 'en';
+    try { localStorage.setItem('bgdl-lang', currentLang); } catch (e) {}
     updateTranslations();
+}
+
+const TEXT_KEYS = [
+    'mainTitle', 'headerEyebrow', 'headerStatus', 'description', 'btnAll', 'btnPublic', 'btnPrivate', 'langBtn',
+    'statsTitle', 'statsEyebrow', 'statsSubtitle', 'totalLabel', 'publicLabel', 'privateLabel', 'searchTitle',
+    'btnGrid', 'btnTimeline', 'timelineEyebrow', 'timelineTitle', 'timelineSubtitle',
+    'actorsEyebrow', 'actorsTitle', 'actorsSubtitle',
+    'navLeaks', 'navStats', 'navAbout', 'footerNote',
+    'statsPageEyebrow', 'statsPageTitle', 'statsPageSubtitle',
+    'aboutEyebrow', 'aboutTitle', 'aboutSubtitle', 'purposeTitle', 'purposeP1', 'purposeP2',
+    'howTitle', 'howText', 'contributeTitle', 'contributeText', 'contributeBtn',
+    'disclaimerTitle', 'disclaimerText'
+];
+// element id -> translation key, where they differ
+const TEXT_ALIASES = {
+    btnReport: 'reportLeak', sortLabel: 'sortBy',
+    optNewest: 'sortNewest', optOldest: 'sortOldest', optRecords: 'sortRecords', optName: 'sortName'
+};
+
+function setText(id, value) {
+    const el = document.getElementById(id);
+    if (!el || value === undefined) return;
+    el.textContent = value;
+    if (el.hasAttribute('data-text')) el.setAttribute('data-text', value);
 }
 
 function updateTranslations() {
     const t = translations[currentLang];
-    const mainTitleEl = document.getElementById('mainTitle');
-    mainTitleEl.textContent = t.mainTitle;
-    mainTitleEl.setAttribute('data-text', t.mainTitle);
-    document.getElementById('headerEyebrow').textContent = t.headerEyebrow;
-    document.getElementById('headerStatus').textContent = t.headerStatus;
-    document.getElementById('description').textContent = t.description;
-    document.getElementById('btnAll').textContent = t.btnAll;
-    document.getElementById('btnPublic').textContent = t.btnPublic;
-    document.getElementById('btnPrivate').textContent = t.btnPrivate;
-    document.getElementById('langBtn').textContent = t.langBtn;
-    document.getElementById('statsTitle').textContent = t.statsTitle;
-    document.getElementById('statsEyebrow').textContent = t.statsEyebrow;
-    document.getElementById('statsSubtitle').textContent = t.statsSubtitle;
-    document.getElementById('disclaimerTitle').textContent = t.disclaimerTitle;
-    document.getElementById('disclaimerText').textContent = t.disclaimerText;
-    document.getElementById('totalLabel').textContent = t.totalLabel;
-    document.getElementById('publicLabel').textContent = t.publicLabel;
-    document.getElementById('privateLabel').textContent = t.privateLabel;
-    document.getElementById('searchTitle').textContent = t.searchTitle;
-    document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-    const btnGridEl = document.getElementById('btnGrid');
-    if (btnGridEl) btnGridEl.textContent = t.btnGrid || 'Grid';
-    const btnTimelineEl = document.getElementById('btnTimeline');
-    if (btnTimelineEl) btnTimelineEl.textContent = t.btnTimeline || 'Timeline';
-    const timelineEyebrowEl = document.getElementById('timelineEyebrow');
-    if (timelineEyebrowEl) timelineEyebrowEl.textContent = t.timelineEyebrow || '// BREACH TIMELINE';
-    const timelineTitleEl = document.getElementById('timelineTitle');
-    if (timelineTitleEl) timelineTitleEl.textContent = t.timelineTitle || 'Leaks per Month';
-    const timelineSubtitleEl = document.getElementById('timelineSubtitle');
-    if (timelineSubtitleEl) timelineSubtitleEl.textContent = t.timelineSubtitle || 'Monthly breach frequency over time';
-    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    setTxt('actorsEyebrow', t.actorsEyebrow);
-    setTxt('actorsTitle', t.actorsTitle);
-    setTxt('actorsSubtitle', t.actorsSubtitle);
-    setTxt('btnReport', t.reportLeak);
-    setTxt('sortLabel', t.sortBy);
-    [['optNewest','sortNewest'],['optOldest','sortOldest'],['optRecords','sortRecords'],['optName','sortName']]
-        .forEach(([id, k]) => setTxt(id, t[k]));
-    setLastUpdated();
-    renderLeaks();
-    renderChart();
-    renderActorsChart();
+    TEXT_KEYS.forEach(k => setText(k, t[k]));
+    Object.keys(TEXT_ALIASES).forEach(id => setText(id, t[TEXT_ALIASES[id]]));
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const v = t[el.getAttribute('data-i18n')];
+        if (v !== undefined) el.textContent = v;
+    });
+    const search = document.getElementById('searchInput');
+    if (search) search.placeholder = t.searchPlaceholder;
+    document.documentElement.lang = currentLang;
+    if (typeof leaks !== 'undefined') {
+        setLastUpdated();
+        renderLeaks();
+        renderChart();
+        renderActorsChart();
+    }
 }
 
 function animateCounter(element, target, duration = 2000) {
@@ -315,6 +355,7 @@ function animateCounter(element, target, duration = 2000) {
 }
 
 function updateCounters() {
+    if (!document.getElementById('totalCounter')) return;
     const total = leaks.length;
     const publicCount = leaks.filter(l => l.sector === 'public').length;
     const privateCount = leaks.filter(l => l.sector === 'private').length;
@@ -402,7 +443,10 @@ function buildLeakCard(leak, t) {
                 <div class="ev-thumbs">${thumbs}</div>
             </div>` : ''}
             <div class="leak-actions">
-                <a href="${leak.sourceUrl}" target="_blank" rel="noopener noreferrer" class="source-link">${t.viewSource} →</a>
+                <div class="leak-actions-main">
+                    <a href="${leak.sourceUrl}" target="_blank" rel="noopener noreferrer" class="source-link">${t.viewSource} →</a>
+                    ${leak.archiveUrl ? `<a href="${leak.archiveUrl}" target="_blank" rel="noopener noreferrer" class="archive-link" title="${t.archivedTitle}">↺ ${t.archived}</a>` : ''}
+                </div>
                 <button type="button" class="share-btn" data-id="${leak.id}" title="${t.copyLink}" aria-label="${t.copyLink}">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 </button>
@@ -450,6 +494,7 @@ function setSort(value) {
 function renderLeaks() {
     const t = translations[currentLang];
     const container = document.getElementById('leaksContainer');
+    if (!container) return;
     const filtered = getFilteredSorted();
 
     // Update search results count
@@ -462,7 +507,6 @@ function renderLeaks() {
 
     if (filtered.length === 0) {
         container.innerHTML = `<div class="no-leaks">${searchQuery ? t.noResults : t.noLeaks}</div>`;
-        document.getElementById('paginationContainer').innerHTML = '';
         return;
     }
 
@@ -470,7 +514,6 @@ function renderLeaks() {
         container.classList.remove('leak-grid');
         container.classList.add('leak-timeline-host');
         renderTimelineView(filtered, container, t);
-        document.getElementById('paginationContainer').innerHTML = '';
         updateURL();
         return;
     }
@@ -480,7 +523,6 @@ function renderLeaks() {
 
     // Grid view: show all cards
     container.innerHTML = filtered.map(leak => buildLeakCard(leak, t)).join('');
-    document.getElementById('paginationContainer').innerHTML = '';
     updateURL();
 }
 
@@ -723,6 +765,7 @@ function renderActorsChart() {
 
 function searchActor(name) {
     const inp = document.getElementById('searchInput');
+    if (!inp) { window.location.href = 'index.html?search=' + encodeURIComponent(name); return; }
     inp.value = name;
     handleSearch();
     inp.closest('.search-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -853,13 +896,15 @@ function closeEvidenceOverlay() {
 }
 
 // Click outside image to close
-document.getElementById('evidenceLightbox').addEventListener('click', function(e) {
+const lightboxEl = document.getElementById('evidenceLightbox');
+if (lightboxEl) lightboxEl.addEventListener('click', function(e) {
     if (e.target === this) closeEvidenceOverlay();
 });
 
 // Keyboard: ESC closes, arrows browse
 document.addEventListener('keydown', function(e) {
-    if (!document.getElementById('evidenceLightbox').classList.contains('active')) return;
+    const lb = document.getElementById('evidenceLightbox');
+    if (!lb || !lb.classList.contains('active')) return;
     if (e.key === 'Escape' || e.key === 'Esc') closeEvidenceOverlay();
     else if (e.key === 'ArrowLeft') stepLightbox(-1);
     else if (e.key === 'ArrowRight') stepLightbox(1);
@@ -904,35 +949,41 @@ function focusHashCard(id) {
     setTimeout(() => el.classList.remove('flash'), 2600);
 }
 
-// Initialize the page when DOM is ready
+// Initialize the page when DOM is ready (shared by Leaks, Statistics and About pages)
 // Data is loaded from data.js (generated from data.json)
 document.addEventListener('DOMContentLoaded', function() {
-    // Restore saved theme
+    // Theme: light is the default; dark only if the visitor chose it
     try {
-        if (localStorage.getItem('bgdl-theme') === 'light') {
-            document.body.classList.add('light');
-            document.getElementById('themeToggle').textContent = '☽';
-            document.documentElement.style.setProperty('--sb-track', '#d0d6e4');
-        }
+        if (localStorage.getItem('bgdl-theme') === 'dark') document.body.classList.remove('light');
     } catch(e) {}
+    const isLight = document.body.classList.contains('light');
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.textContent = isLight ? '☽' : '☀';
+    document.documentElement.style.setProperty('--sb-track', isLight ? '#d0d6e4' : '#0d0f14');
+
+    const hasLeaks = !!document.getElementById('leaksContainer');
+    const hasStats = !!document.getElementById('sectorChart');
 
     // Apply URL params before first render; a #card link always shows that card
-    readURLParams();
     let hashId = '';
-    try { hashId = decodeURIComponent(window.location.hash.slice(1)); } catch(e) {}
-    if (hashId && leaks.some(l => l.id === hashId)) resetFilters(); else hashId = '';
+    if (hasLeaks) {
+        readURLParams();
+        try { hashId = decodeURIComponent(window.location.hash.slice(1)); } catch(e) {}
+        if (hashId && leaks.some(l => l.id === hashId)) resetFilters(); else hashId = '';
+    }
     restoreSections();
-    setLastUpdated();
-
-    updateCounters();
-    renderLeaks();
-    renderChart();
-    renderActorsChart();
-    renderBreachTimeline();
+    if (typeof leaks !== 'undefined') {
+        setLastUpdated();
+        updateCounters();
+        if (hasLeaks) renderLeaks();
+        if (hasStats) { renderChart(); renderActorsChart(); renderBreachTimeline(); }
+    }
+    if (currentLang !== 'en') updateTranslations();
     if (hashId) setTimeout(() => focusHashCard(hashId), 80);
 
     // Delegated clicks: evidence thumbnails, share buttons, actor bars
-    document.getElementById('leaksContainer').addEventListener('click', function(e) {
+    const grid = document.getElementById('leaksContainer');
+    if (grid) grid.addEventListener('click', function(e) {
         const th = e.target.closest('.ev-thumb');
         if (th) {
             const l = leaks.find(x => x.id === th.dataset.leak);
@@ -942,14 +993,15 @@ document.addEventListener('DOMContentLoaded', function() {
         const sh = e.target.closest('.share-btn');
         if (sh) copyLeakLink(sh.dataset.id, sh);
     });
-    document.getElementById('actorsChart').addEventListener('click', function(e) {
+    const actors = document.getElementById('actorsChart');
+    if (actors) actors.addEventListener('click', function(e) {
         const bar = e.target.closest('.actor-bar');
         if (bar) searchActor(bar.dataset.actor);
     });
 
     // Back to top button visibility
     const backToTop = document.getElementById('backToTop');
-    window.addEventListener('scroll', function() {
+    if (backToTop) window.addEventListener('scroll', function() {
         backToTop.classList.toggle('visible', window.scrollY > 300);
     });
 });

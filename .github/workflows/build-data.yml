@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: data-json
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,14 +20,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Validate, stamp date and regenerate data.js
+      - name: Validate, stamp date and regenerate data.js / SEO files
         run: node scripts/build-data.js --touch
       - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json data.js sitemap.xml
+          git add data.json data.js index.html statistics.html about.html sitemap.xml
           if ! git diff --cached --quiet; then
             git commit -m "chore: rebuild data.js and update date [skip ci]"
+            git pull --rebase origin main
             git push
           fi

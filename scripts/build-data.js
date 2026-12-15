@@ -27,6 +27,7 @@ leaks.forEach((l, i) => {
     if (!l.name) errors.push(`${where}: missing name`);
     if (!['public', 'private'].includes(l.sector)) errors.push(`${where}: sector must be public/private`);
     if (l.date && l.date !== 'Unknown' && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(l.date)) errors.push(`${where}: bad date "${l.date}"`);
+    if (l.archiveUrl != null && !/^https:\/\/web\.archive\.org\//.test(l.archiveUrl)) errors.push(`${where}: archiveUrl must be a web.archive.org URL`);
     if (l.records != null && typeof l.records !== 'number') errors.push(`${where}: records must be a number`);
     if (l.dataTypes != null && !Array.isArray(l.dataTypes)) errors.push(`${where}: dataTypes must be an array`);
     (l.evidenceImages || []).forEach(p => {
@@ -48,13 +49,25 @@ const leaks = ${JSON.stringify(leaks, null, 4)};
 `);
 const sm = path.join(root, 'sitemap.xml');
 if (fs.existsSync(sm)) fs.writeFileSync(sm, fs.readFileSync(sm, 'utf8').replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${data.lastUpdated}</lastmod>`));
-// Cache-busting: stamp content hashes on the asset URLs in index.html
+// ---- HTML post-processing: crawlable fallback list, dateModified, cache-busting ----
 const crypto = require('crypto');
-const idx = path.join(root, 'index.html');
-let html = fs.readFileSync(idx, 'utf8');
-['style.css', 'data.js', 'app.js'].forEach(f => {
-    const h = crypto.createHash('md5').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
-    html = html.replace(new RegExp(`(["'])${f.replace('.', '\\.')}(\\?v=[a-f0-9]+)?(["'])`), `$1${f}?v=${h}$3`);
+const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fmt = d => { const p = (d || '').split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : p.length === 2 ? `${p[1]}/${p[0]}` : (d || 'Unknown'); };
+const newest = [...leaks].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const seoList = '<!-- SEO-LIST:START -->\n<noscript>\n<section class="seo-list">\n<h2>Bulgaria data leaks database: ' + leaks.length + ' tracked leaks</h2>\n<ul>\n' +
+    newest.map(l => `<li><strong>${esc(l.name)}</strong>${l.domain ? ' (' + esc(l.domain) + ')' : ''} &mdash; ${l.sector} sector, ${esc(l.economicSector)}; threat actor: ${esc(l.threatActor)}; date: ${esc(fmt(l.date))}${l.records ? '; records: ' + l.records.toLocaleString('en-US') : ''}</li>`).join('\n') +
+    '\n</ul>\n</section>\n</noscript>\n<!-- SEO-LIST:END -->';
+const hashOf = f => crypto.createHash('md5').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
+const assets = ['style.css', 'data.js', 'app.js'].map(f => [f, hashOf(f)]);
+['index.html', 'statistics.html', 'about.html'].forEach(page => {
+    const file = path.join(root, page);
+    if (!fs.existsSync(file)) return;
+    let html = fs.readFileSync(file, 'utf8');
+    if (page === 'index.html') html = html.replace(/<!-- SEO-LIST:START -->[\s\S]*?<!-- SEO-LIST:END -->/, seoList);
+    html = html.replace(/"dateModified": "[^"]*"/, `"dateModified": "${data.lastUpdated}"`);
+    assets.forEach(([f, h]) => {
+        html = html.replace(new RegExp(`(["'])${f.replace('.', '\\.')}(\\?v=[a-f0-9]+)?(["'])`), `$1${f}?v=${h}$3`);
+    });
+    fs.writeFileSync(file, html);
 });
-fs.writeFileSync(idx, html);
 console.log(`Built data.js: ${leaks.length} leaks, lastUpdated ${data.lastUpdated}`);

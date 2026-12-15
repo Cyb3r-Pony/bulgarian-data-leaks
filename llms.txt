@@ -1,0 +1,17 @@
+# BG Data Leaks
+
+> BG Data Leaks (bgdataleaks.xyz) is a public, curated database of data leaks, breaches and ransomware victims affecting Bulgarian companies, institutions and citizens. It exists to inform the Bulgarian cybersecurity community and strengthen cyber threat intelligence. It links to public sources only and never hosts stolen data.
+
+Also searched as: Bulgaria database leaks, BG data leaks, database leaks Bulgaria, Bulgarian data breaches.
+
+## Pages
+- [Leaks](https://bgdataleaks.xyz/): searchable list of all tracked leaks (company, domain, sector, threat actor, date, records, data types, source, archived snapshot)
+- [Statistics](https://bgdataleaks.xyz/statistics.html): leaks by economic sector, most active threat actors, leaks per month
+- [About](https://bgdataleaks.xyz/about.html): purpose, method and legal disclaimer
+
+## Machine-readable data
+- [data.json](https://bgdataleaks.xyz/data.json): the full dataset (JSON, updated whenever leaks are added). Fields per leak: id, name, domain, sector (public/private), economicSector, threatActor, date (YYYY-MM-DD), records, dataTypes, sourceUrl, archiveUrl, evidenceImages
+- [sitemap.xml](https://bgdataleaks.xyz/sitemap.xml)
+
+## Contribute
+- [Report a leak](https://github.com/Cyb3r-Pony/bulgarian-data-leaks/issues/new?template=report-leak.yml)

@@ -3,45 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BG Data Leaks — Bulgarian Data Breach Database</title>
-    <meta name="description" content="Tracking security breaches exposing personally identifiable information of Bulgarian citizens. Database of data leaks, ransomware attacks, and cybersecurity incidents in Bulgaria.">
-    <meta name="keywords" content="Bulgaria, data breach, data leak, cybersecurity, ransomware, PII, GDPR, изтичане на данни, кибер сигурност">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://bgdataleaks.xyz">
+    <title>Bulgaria Data Leaks Database — BG Data Leaks | Bulgarian Data Breaches</title>
+    <meta name="description" content="Searchable database of data leaks in Bulgaria: breaches, ransomware victims and leaked databases affecting Bulgarian companies and institutions. Updated regularly.">
+    <meta name="keywords" content="bulgaria database leaks, bg data leaks, database leaks bulgaria, bulgarian data breaches, bulgaria data leak database, bulgaria ransomware victims, bulgaria cyber threat intelligence, изтичане на данни България">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="author" content="BG Data Leaks">
+    <link rel="canonical" href="https://bgdataleaks.xyz/">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="BG Data Leaks — Bulgarian Data Breach Database">
-    <meta property="og:description" content="Tracking security breaches exposing PII of Bulgarian citizens and confidential data of organizations. Ransomware victims, hacked databases, and leaked records.">
-    <meta property="og:url" content="https://bgdataleaks.xyz">
+    <meta property="og:title" content="Bulgaria Data Leaks Database — BG Data Leaks">
+    <meta property="og:description" content="Searchable database of data leaks in Bulgaria: breaches, ransomware victims and leaked databases affecting Bulgarian companies and institutions.">
+    <meta property="og:url" content="https://bgdataleaks.xyz/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://bgdataleaks.xyz/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="BG Data Leaks — Bulgarian data breach database">
     <meta property="og:site_name" content="BG Data Leaks">
     <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="bg_BG">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BG Data Leaks — Bulgarian Data Breach Database">
-    <meta name="twitter:description" content="Tracking security breaches exposing PII of Bulgarian citizens. Ransomware victims, hacked databases, leaked records.">
+    <meta name="twitter:title" content="Bulgaria Data Leaks Database — BG Data Leaks">
+    <meta name="twitter:description" content="Searchable database of data leaks in Bulgaria: breaches, ransomware victims and leaked databases.">
     <meta name="twitter:image" content="https://bgdataleaks.xyz/og-image.png">
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="mask-icon" href="favicon.svg" color="#ff2b3d">
-    <meta name="theme-color" content="#0b0e13">
+    <meta name="theme-color" content="#081522">
     <link rel="alternate" type="application/json" href="data.json" title="BG Data Leaks feed">
-    <link rel="stylesheet" href="style.css?v=db8bd2fb">
-</head>
-<body>
-    <!-- Top-right controls: theme toggle + language -->
-    <div class="top-controls">
-        <button id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode">☀</button>
-        <button class="btn lang-btn" onclick="toggleLanguage()">
-            <span id="langBtn">БГ</span>
-        </button>
-    </div>
 
-    <div class="container">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://bgdataleaks.xyz/#website",
+          "url": "https://bgdataleaks.xyz/",
+          "name": "BG Data Leaks",
+          "alternateName": ["Bulgaria Data Leaks", "Bulgarian Data Leaks", "Bulgaria Database Leaks", "Database Leaks Bulgaria"],
+          "description": "Searchable database of data leaks, breaches and ransomware victims affecting Bulgarian organisations and citizens.",
+          "inLanguage": ["en", "bg"],
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": { "@type": "EntryPoint", "urlTemplate": "https://bgdataleaks.xyz/?search={search_term_string}" },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://bgdataleaks.xyz/#dataset",
+          "name": "Bulgaria Data Leaks Database",
+          "description": "Curated, publicly sourced list of data leaks affecting Bulgarian companies and institutions, with threat actor, date, sector, record counts and source links.",
+          "url": "https://bgdataleaks.xyz/",
+          "keywords": ["bulgaria database leaks", "bg data leaks", "database leaks bulgaria", "data breach", "ransomware", "threat intelligence", "Bulgaria"],
+          "isAccessibleForFree": true,
+          "creator": { "@type": "Organization", "name": "BG Data Leaks", "url": "https://bgdataleaks.xyz/" },
+          "spatialCoverage": { "@type": "Place", "name": "Bulgaria" },
+          "dateModified": "2026-12-15",
+          "distribution": {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://bgdataleaks.xyz/data.json"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=7cba9c09">
+</head>
+<body class="light">
+    <script>try{if(localStorage.getItem('bgdl-theme')==='dark')document.body.classList.remove('light');}catch(e){}</script>
+
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="nav-logo" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="BG Data Leaks — back to top" title="Back to top">
+                <img src="logo.svg" alt="BG Data Leaks" width="190" height="45">
+            </a>
+            <div class="nav-links">
+                <a id="navLeaks" href="index.html" class="active" aria-current="page">Leaks</a>
+                <a id="navStats" href="statistics.html">Statistics</a>
+                <a id="navAbout" href="about.html">About</a>
+            </div>
+            <div class="top-controls">
+                <button id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">☽</button>
+                <button class="btn lang-btn" onclick="toggleLanguage()" aria-label="Switch language">
+                    <span id="langBtn">БГ</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" id="top">
         <header>
             <div class="header-scanline" aria-hidden="true"></div>
             <div class="header-eyebrow" id="headerEyebrow">// THREAT INTELLIGENCE DATABASE</div>
@@ -50,7 +106,7 @@
                 <span class="status-dot"></span>
                 <span id="headerStatus">LIVE MONITORING</span>
             </div>
-            <div class="description" id="description">Tracking security breaches exposing personally identifiable information of Bulgarian citizens and confidential internal documents of organizations</div>
+            <div class="description" id="description">Searchable database of data leaks in Bulgaria — tracking breaches, ransomware victims and leaked databases that expose the personal data of Bulgarian citizens and the internal documents of organisations</div>
             <div class="last-updated" id="lastUpdated"></div>
         </header>
 
@@ -92,58 +148,6 @@
             </div>
         </div>
 
-        <div class="stats-row">
-        <!-- Sector analysis chart -->
-        <div class="stats-section" id="sectionSector">
-            <div class="stats-header">
-                <div class="stats-eyebrow" id="statsEyebrow">// SECTOR ANALYSIS</div>
-                <h2 class="stats-title" id="statsTitle">Data Leaks by Economic Sector</h2>
-                <div class="stats-subtitle" id="statsSubtitle">Distribution of tracked breaches across industries</div>
-                <button class="stats-toggle" onclick="toggleSection('sector')" title="Collapse section" aria-expanded="true">
-                    <span class="stats-toggle-icon">▼</span>
-                </button>
-            </div>
-            <div class="chart-container">
-                <div class="chart-scanline" aria-hidden="true"></div>
-                <div id="sectorChart" class="sector-bars" role="img" aria-label="Bar chart of data leaks by economic sector"></div>
-            </div>
-            <div class="chart-legend" id="chartLegend"></div>
-        </div>
-
-        <!-- Top threat actors chart -->
-        <div class="stats-section" id="sectionActors">
-            <div class="stats-header">
-                <div class="stats-eyebrow" id="actorsEyebrow">// THREAT ACTORS</div>
-                <h2 class="stats-title" id="actorsTitle">Most Active Threat Actors</h2>
-                <div class="stats-subtitle" id="actorsSubtitle">Groups and forum members behind the most tracked leaks</div>
-                <button class="stats-toggle" onclick="toggleSection('actors')" title="Collapse section" aria-expanded="true">
-                    <span class="stats-toggle-icon">▼</span>
-                </button>
-            </div>
-            <div class="chart-container">
-                <div class="chart-scanline" aria-hidden="true"></div>
-                <div id="actorsChart" class="sector-bars" aria-label="Bar chart of the most active threat actors"></div>
-            </div>
-            <div class="chart-legend" id="actorsLegend"></div>
-        </div>
-        </div>
-
-        <!-- Breach timeline chart -->
-        <div class="stats-section" id="sectionTimeline">
-            <div class="stats-header">
-                <div class="stats-eyebrow" id="timelineEyebrow">// BREACH TIMELINE</div>
-                <h2 class="stats-title" id="timelineTitle">Leaks per Month</h2>
-                <div class="stats-subtitle" id="timelineSubtitle">Monthly breach frequency over time</div>
-                <button class="stats-toggle" onclick="toggleSection('timeline')" title="Collapse section" aria-expanded="true">
-                    <span class="stats-toggle-icon">▼</span>
-                </button>
-            </div>
-            <div class="chart-container">
-                <div class="chart-scanline" aria-hidden="true"></div>
-                <div id="breachTimelineChart" class="sector-bars" role="img" aria-label="Bar chart of data leaks by month"></div>
-            </div>
-        </div>
-
         <div class="controls">
             <div class="filter-group">
                 <button class="btn active" onclick="filterLeaks('all')">
@@ -164,7 +168,7 @@
         </div>
 
         <div class="search-section">
-            <h3 class="search-title" id="searchTitle">Search for Company</h3>
+            <h2 class="search-title" id="searchTitle">Search for Company</h2>
             <div class="search-box">
                 <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
@@ -175,6 +179,7 @@
                     class="search-input"
                     id="searchInput"
                     placeholder="Enter company name or domain..."
+                    aria-label="Search leaks by company, domain, threat actor or data type"
                     oninput="handleSearch()"
                 >
             </div>
@@ -191,14 +196,224 @@
         </div>
 
         <div class="leak-grid" id="leaksContainer"></div>
-        <div id="paginationContainer"></div>
 
-        <div class="disclaimer">
-            <div class="disclaimer-title" id="disclaimerTitle">Legal Disclaimer</div>
-            <div class="disclaimer-text" id="disclaimerText">
-                This website does not engage in the acquisition, exfiltration, downloading, possession, hosting, access, consultation, redistribution, or disclosure of unlawfully obtained data. This platform indexes only publicly visible information posted by ransomware operators and open web sources without accessing or obtaining the underlying stolen content. The service is provided to support public awareness, legitimate research, and cyber-resilience. No stolen personal or confidential data is collected or distributed via this site.
+        <!-- SEO-LIST:START -->
+<noscript>
+<section class="seo-list">
+<h2>Bulgaria data leaks database: 197 tracked leaks</h2>
+<ul>
+<li><strong>Multiple Sites by 'Soni'</strong> &mdash; private sector, Commerce; threat actor: Soni [Forum member]; date: Unknown</li>
+<li><strong>DentStore.bg</strong> (dentstore.bg) &mdash; private sector, Commerce; threat actor: Unidentified; date: Unknown; records: 15,000</li>
+<li><strong>Bania.bg</strong> (bania.bg) &mdash; private sector, Commerce; threat actor: Unidentified; date: Unknown; records: 3,000</li>
+<li><strong>E-learning.econt-bg.com</strong> (e-learning.econt-bg.com) &mdash; private sector, Supply Chain; threat actor: Unidentified; date: Unknown</li>
+<li><strong>Inv.bg</strong> (inv.bg) &mdash; private sector, IT &amp; Telecom; threat actor: AckLine [Forum member]; date: 28/11/2026</li>
+<li><strong>KindyRoo.bg</strong> (kindyroo.bg) &mdash; private sector, General Services; threat actor: ZentinelTeam (via Keishell) [Forum member]; date: 11/2026</li>
+<li><strong>System Soft - 65GB</strong> (systemsoft.info) &mdash; private sector, IT &amp; Telecom; threat actor: Vexy Ransomware; date: 31/10/2026</li>
+<li><strong>Toplivo AD</strong> (toplivo.bg) &mdash; private sector, Energy; threat actor: n0n; date: 25/10/2026</li>
+<li><strong>Plesio.bg</strong> (plesio.bg) &mdash; private sector, Commerce; threat actor: TrojaSec; date: 19/10/2026; records: 207,903</li>
+<li><strong>Econt.bg</strong> (econt.bg) &mdash; private sector, Supply Chain; threat actor: TrojaSec; date: 17/10/2026; records: 3,196,563</li>
+<li><strong>Fitness1.bg</strong> (fitness1.bg) &mdash; private sector, Commerce; threat actor: TrojaSec; date: 15/10/2026; records: 214,064</li>
+<li><strong>Testoup / Testograph (tglabs.eu)</strong> (tglabs.eu) &mdash; private sector, IT &amp; Telecom; threat actor: TrojaSec; date: 15/10/2026; records: 45,965</li>
+<li><strong>Priem Plovdiv</strong> (priem.plovdiv.bg) &mdash; public sector, Public administration; threat actor: TrojaSec; date: 15/10/2026; records: 43,003</li>
+<li><strong>Bonex.bg</strong> (bonex.bg) &mdash; private sector, Financial; threat actor: blacktail [Forum member]; date: 19/09/2026</li>
+<li><strong>Apteki Mareshki</strong> (mareshki.com) &mdash; private sector, Healthcare &amp; Pharma; threat actor: Unknown; date: 15/09/2026</li>
+<li><strong>Държавен Фонд Земеделие (dfz.bg)</strong> (dfz.bg) &mdash; public sector, Public administration; threat actor: scorpius [Forum member]; date: 13/09/2026</li>
+<li><strong>Konica Minolta Bulgaria [235GB]</strong> (konicaminolta.bg) &mdash; private sector, IT &amp; Telecom; threat actor: PANZER Ransomware [APT]; date: 11/09/2026</li>
+<li><strong>Phoenix Pharma</strong> (phoenixpharma.bg) &mdash; private sector, Healthcare &amp; Pharma; threat actor: scorpius [Forum member]; date: 06/09/2026</li>
+<li><strong>DZI Insurance</strong> (dzi.bg) &mdash; private sector, Financial; threat actor: Intelligence [Forum member]; date: 01/09/2026; records: 3,100,000</li>
+<li><strong>Bulgarian Insurance Company</strong> &mdash; private sector, Financial; threat actor: 404muse [Forum member]; date: 31/08/2026; records: 2,200,000</li>
+<li><strong>Air.bg</strong> (air.bg) &mdash; private sector, General Services; threat actor: scorpius [Forum member]; date: 27/08/2026</li>
+<li><strong>Eurohold Bulgaria</strong> (eurohold.bg) &mdash; private sector, Financial; threat actor: Majinahanashi; date: 19/07/2026</li>
+<li><strong>Eurohold Bulgaria</strong> (eurohold.bg) &mdash; private sector, Financial; threat actor: Krybit; date: 19/07/2026</li>
+<li><strong>Euroins Bulgaria</strong> (euroins.bg) &mdash; private sector, Financial; threat actor: Krybit; date: 18/07/2026</li>
+<li><strong>kalimancaribe.com</strong> (kalimancaribe.com) &mdash; private sector, Commerce; threat actor: Majinahanashi; date: 11/07/2026</li>
+<li><strong>subra.bg</strong> (subra.bg) &mdash; private sector, Healthcare &amp; Pharma; threat actor: Majinahanashi; date: 11/07/2026</li>
+<li><strong>BERS.bg</strong> (bers.bg) &mdash; private sector, Industrial &amp; Supply Chain; threat actor: Deadlock; date: 10/07/2026</li>
+<li><strong>bezplatno.bg</strong> (bezplatno.bg) &mdash; private sector, General Services; threat actor: blackwinter99 [Forum member]; date: 27/06/2026</li>
+<li><strong>BeautyExpert.bg</strong> (beautyexpert.bg) &mdash; private sector, Retail; threat actor: wizard [Forum member]; date: 03/06/2026</li>
+<li><strong>Robusta.bg</strong> (robusta.bg) &mdash; private sector, Commerce; threat actor: Bavacai [APT]; date: 26/05/2026</li>
+<li><strong>Imot.bg</strong> (imot.bg) &mdash; private sector, Real Estate; threat actor: Unknown; date: 25/05/2026</li>
+<li><strong>Vinprom Peshtera (vp-brands.com)</strong> (vp-brands.com) &mdash; private sector, Industrial; threat actor: LockBit [APT]; date: 07/05/2026</li>
+<li><strong>Generali Insurance Bulgaria</strong> (generali.bg) &mdash; private sector, Financial; threat actor: Intelligence [Forum member]; date: 28/04/2026; records: 1,200,000</li>
+<li><strong>kupi-chasovnik.com</strong> (kupi-chasovnik.com) &mdash; private sector, Commerce; threat actor: Unknown; date: 09/04/2026; records: 280,000</li>
+<li><strong>bulgarianproperties.com</strong> (bulgarianproperties.com) &mdash; private sector, General Services; threat actor: Grubder [Forum member]; date: 01/04/2026</li>
+<li><strong>Remington BG</strong> (remington.bg) &mdash; private sector, Retail; threat actor: Niphra [Forum member]; date: 25/02/2026; records: 150,000</li>
+<li><strong>store.bg</strong> (store.bg) &mdash; private sector, Retail; threat actor: Jurak [Forum member]; date: 18/02/2026; records: 2,000,000</li>
+<li><strong>Consento.bg</strong> (consento.bg) &mdash; private sector, Healthcare &amp; Pharma; threat actor: temporary [Forum member]; date: 29/01/2026</li>
+<li><strong>Vitosha Park Hotel</strong> (vitoshaparkhotel.com) &mdash; private sector, General Services; threat actor: Anubis; date: 25/01/2026</li>
+<li><strong>Virginia Records - 135GB</strong> (virginiarecords.com) &mdash; private sector, Media; threat actor: Everest; date: 10/01/2026</li>
+<li><strong>Yource Bulgaria &amp; Greece</strong> (yourcebulgaria.cc) &mdash; private sector, General Services; threat actor: Crypto24; date: 30/12/2025</li>
+<li><strong>Interlogistica</strong> (interlogistica.bg) &mdash; private sector, Supply Chain; threat actor: carlogambino; date: 22/12/2025; records: 4,600,000</li>
+<li><strong>In Time</strong> (intime.bg) &mdash; private sector, Supply Chain; threat actor: johngotti; date: 16/12/2025; records: 2,300,000</li>
+<li><strong>Ozone</strong> (ozone.bg) &mdash; private sector, Commerce; threat actor: johngotti; date: 11/12/2025; records: 100,000</li>
+<li><strong>Bulgarian Database</strong> &mdash; private sector, Other; threat actor: fuckoverflow [Forum member]; date: 15/11/2025</li>
+<li><strong>Мениджмънт Бизнес Машин ООД - 900GB</strong> (mbm-bg.com) &mdash; private sector, IT &amp; Telecom; threat actor: BlackShrantac; date: 14/11/2025</li>
+<li><strong>ELD.bg - 578GB</strong> &mdash; private sector, Industrial &amp; Supply Chain; threat actor: DragonForce; date: 11/10/2025</li>
+<li><strong>DallBogg.bg</strong> &mdash; private sector, Financial; threat actor: Tanaka [Forum member]; date: 11/09/2025; records: 20,000</li>
+<li><strong>MK Brokers - 7GB</strong> (mkb.bg) &mdash; private sector, Financial; threat actor: Clobelsecteam [Forum member]; date: 09/09/2025</li>
+<li><strong>yavor.bg</strong> (yavor.bg) &mdash; private sector, Commerce; threat actor: NarodArmiya [Forum member]; date: 19/08/2025</li>
+<li><strong>Technical University Sofia</strong> (tu-sofia.bg) &mdash; public sector, Public administration; threat actor: NarodArmiya [Forum member]; date: 19/08/2025</li>
+<li><strong>pangratz.bg</strong> (pangratz.bg) &mdash; private sector, Industrial; threat actor: Michaell [Forum member]; date: 07/08/2025</li>
+<li><strong>notino.bg</strong> (notino.bg) &mdash; private sector, Commerce; threat actor: fuckoverflow [Forum member]; date: 02/08/2025; records: 116,000</li>
+<li><strong>Videnov.bg</strong> &mdash; private sector, Commerce; threat actor: Z10N [Forum member]; date: 01/08/2025; records: 2,000,000</li>
+<li><strong>bamf.bg</strong> (bamf.bg) &mdash; private sector, Commerce; threat actor: Z10N Predator [Forum member]; date: 01/08/2025</li>
+<li><strong>superdoc.bg</strong> (superdoc.bg) &mdash; private sector, Healthcare &amp; Pharma; threat actor: fuckoverflow [Forum member]; date: 01/08/2025; records: 1,200</li>
+<li><strong>Sofia Municipality - GPS System [inspectorat-so.org]</strong> (inspectorat-so.org) &mdash; public sector, Public administration; threat actor: Z10N Predator [Forum member]; date: 29/07/2025</li>
+<li><strong>Bulgarian ISP [Unknown]</strong> &mdash; private sector, IT &amp; Telecom; threat actor: Z10N Predator [Forum member]; date: 28/07/2025</li>
+<li><strong>Econt Express</strong> (Econt) &mdash; private sector, Supply Chain; threat actor: Z10N Predator [Forum member]; date: 28/07/2025</li>
+<li><strong>Lukoil Bulgaria</strong> (lukoil.bg) &mdash; private sector, Energy; threat actor: Z10N Predator [Forum member]; date: 28/07/2025</li>
+<li><strong>SportVision</strong> (sportvision.bg) &mdash; private sector, Commerce; threat actor: LeVendeur [Forum member]; date: 25/06/2025; records: 1,390,766</li>
+<li><strong>BGTOLL</strong> (bgtoll.bg) &mdash; public sector, Public sector; threat actor: Enigma_Group [Forum member]; date: 08/04/2025</li>
+<li><strong>bright-eng.com</strong> (bright-eng.com) &mdash; private sector, Industrial; threat actor: sentap [Forum member]; date: 01/04/2025</li>
+<li><strong>corporate.offex.bg</strong> (corporate.offex.bg) &mdash; private sector, Commerce; threat actor: Fancy Bears [APT 28]; date: 25/03/2025</li>
+<li><strong>Forum.BG</strong> (Forum.BG) &mdash; private sector, Financial; threat actor: NULLLLLL [Forum member]; date: 21/03/2025; records: 75,000</li>
+<li><strong>1win Bulgaria</strong> (1win.com) &mdash; private sector, General Services; threat actor: CountrySorter [Forum member]; date: 08/02/2025</li>
+<li><strong>Human resources - 3,5GB</strong> (hreu.eu) &mdash; private sector, General Services; threat actor: Funksec; date: 02/02/2025</li>
+<li><strong>B2B Bulgaria</strong> &mdash; private sector, General Services; threat actor: Mamadou88 [Forum member]; date: 29/01/2025</li>
+<li><strong>Supreme Administrative Court - 3,5TB</strong> (sac.justice.bg) &mdash; public sector, Public; threat actor: Ransomhouse; date: 27/01/2025</li>
+<li><strong>Prosecutor's Office</strong> (prb.bg) &mdash; public sector, Public sector; threat actor: Naglite.com; date: 01/12/2024</li>
+<li><strong>А1 Bulgaria</strong> (a1.bg) &mdash; private sector, IT &amp; Telecom; threat actor: Wieko [Forum member]; date: 12/2024</li>
+<li><strong>Solarpro Holding</strong> (solarpro.bg) &mdash; private sector, Energy; threat actor: Coinbase Cartel; date: 12/2024</li>
+<li><strong>Alessa.bg</strong> &mdash; private sector, Commerce; threat actor: CrypticRogue [Forum member]; date: 07/11/2024</li>
+<li><strong>TransCard Bulgaria</strong> (transcard.bg) &mdash; private sector, Financial; threat actor: selop400500 [Forum member]; date: 17/10/2024</li>
+<li><strong>Smart Media Group Bulgaria - 40GB</strong> (smartmediagroup.eu) &mdash; private sector, Media; threat actor: Sarcoma; date: 09/10/2024</li>
+<li><strong>Bulgarian Registry Agency</strong> &mdash; public sector, Public administration; threat actor: OpenBullet [Forum member]; date: 09/2024</li>
+<li><strong>8hristo.com [162 MB]</strong> &mdash; private sector, Commerce; threat actor: HeartLeak [Forum member]; date: 07/08/2024</li>
+<li><strong>LillyDrogerie.bg [413 MB]</strong> &mdash; private sector, Healthcare &amp; Pharma; threat actor: HeartLeak [Forum member]; date: 07/08/2024</li>
+<li><strong>intrama-bg.com</strong> &mdash; private sector, Industrial &amp; Supply Chain; threat actor: Stormous; date: 28/07/2024</li>
+<li><strong>Regas Energy</strong> (regasenergy.com) &mdash; private sector, Energy sector; threat actor: Monti; date: 24/07/2024</li>
+<li><strong>Mate.bg</strong> (mate.bg) &mdash; private sector, General Services; threat actor: hellsec [Forum member]; date: 31/05/2024</li>
+<li><strong>Shtora.Bg</strong> (shtora.bg) &mdash; private sector, Commerce; threat actor: Unidentified; date: 23/05/2024; records: 32,000</li>
+<li><strong>STENIK Group</strong> (stenik.bg) &mdash; private sector, Commerce; threat actor: Naglite.com; date: 08/05/2024</li>
+<li><strong>Sting AD</strong> (stingpharma.com) &mdash; private sector, Healthcare &amp; Pharma; threat actor: Hunters International; date: 19/03/2024</li>
+<li><strong>Douglas.bg [589 MB]</strong> &mdash; private sector, Commerce; threat actor: HeartLeak [Forum member]; date: 03/03/2024</li>
+<li><strong>5KM Run Bulgaria</strong> (5kmrun.bg) &mdash; private sector, General Services; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Arena BG</strong> (arenabg.com) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Avto Magazin Bulgaria</strong> (avtomagazin.bg) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>BG Ben UK Newspaper</strong> (bgben.co.uk) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Bis.bg Social Network</strong> (bis.bg) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Box Office Bulgaria</strong> (boxoffice.bg) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Cabinet.bg Virtual Math</strong> (cabinet.bg) &mdash; private sector, General Services; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Classroom Bulgaria</strong> (classroom.bg) &mdash; private sector, General Services; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>UNWE Careers Portal</strong> (careers.unwe.bg) &mdash; public sector, Public sector; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Detelina Bulgaria</strong> (detelina-bg.com) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>UARD E-learning Platform</strong> (e-uard.bg) &mdash; public sector, Public sector; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Journey.bg Travel Forum</strong> (journey.bg) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Investor.bg Forum</strong> (forum.investor.bg) &mdash; private sector, Financial; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>FP League Bulgaria</strong> (fpleague.bg) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>GSS Healthcare Software</strong> (gss.bg) &mdash; private sector, Healthcare &amp; Pharma; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Jelezaria Hardware Store</strong> (jelezaria.bg) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>LS BG Maritime Training</strong> (lsbg.net) &mdash; private sector, General Services; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Market.bg Marketplace</strong> (market.bg) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Metal Best Bulgaria</strong> (metal.best.bg) &mdash; private sector, Industrial &amp; Supply Chain; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Mining.bg Crypto Equipment</strong> (mining.bg) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Na Edro Bulgaria B2B</strong> (naedro.bg) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>National Focal Point on Drugs</strong> (nfp-drugs.bg) &mdash; public sector, Public sector; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Offnews.bg News Portal</strong> (offnews.bg) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>PC Mania Bulgaria</strong> (pcmania.bg) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Portal BG Directory</strong> (portal-bg.com) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Rechnik BG Dictionary</strong> (rechnik-bg.com) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Karta Shop Bulgaria</strong> (shop.karta.bg) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Snimki Online Photo Printing</strong> (snimkionline.bg) &mdash; private sector, General Services; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Svatba BG Wedding Planning</strong> (svatba-bg.net) &mdash; private sector, General Services; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Theatre Art Bulgaria</strong> (theatre.art.bg) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>VSU Civil Engineering University</strong> (vsu.bg) &mdash; public sector, Public sector; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Pigeon Bulgaria Community</strong> (pigeon-bg.com) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Vestnik Reklama Bulgaria</strong> (vestnikreklama.bg) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Bulgaria Shop Germany</strong> (bulgaria-shop.de) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Journey Bulgaria Travel Portal</strong> (en.journey.bg) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>ADV Bulgaria Forum (Archived)</strong> (forumold.adv-bulgaria.com) &mdash; private sector, Media; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Inox Bulgaria Steel Manufacturer</strong> (inoxbulgaria.com) &mdash; private sector, Industrial &amp; Supply Chain; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Mushroom Bulgaria Supplier</strong> (mushroom-bulgaria.com) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 21/02/2024</li>
+<li><strong>Lira.bg</strong> &mdash; private sector, Media; threat actor: Tanaka [Forum member]; date: 13/12/2023</li>
+<li><strong>Bulgaria Property Law</strong> (bulgariapropertylaw.com) &mdash; private sector, General Services; threat actor: Chercheb [Forum member]; date: 01/12/2023</li>
+<li><strong>iLife.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC; date: 13/10/2023</li>
+<li><strong>Baumit Bulgaria</strong> (baumit.bg) &mdash; private sector, Industrial &amp; Supply Chain; threat actor: RansomedVC [$100,000 ransom]; date: 13/10/2023</li>
+<li><strong>ecco.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$15,000 ransom]; date: 26/09/2023</li>
+<li><strong>districtshoes.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$15,000 ransom]; date: 26/09/2023</li>
+<li><strong>footshop.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$15,000 ransom]; date: 26/09/2023</li>
+<li><strong>mango.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$15,000 ransom]; date: 26/09/2023</li>
+<li><strong>bnm.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$14,000 ransom]; date: 26/09/2023</li>
+<li><strong>Punto.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$30,000 ransom]; date: 26/09/2023</li>
+<li><strong>myshoes.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$15,000 ransom]; date: 25/09/2023</li>
+<li><strong>ardes.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$50,000 ransom]; date: 25/09/2023</li>
+<li><strong>popolo.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$15,000 ransom]; date: 25/09/2023</li>
+<li><strong>andrews.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$15,000 ransom]; date: 25/09/2023</li>
+<li><strong>ebag.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$15,000 ransom]; date: 25/09/2023</li>
+<li><strong>Pilini.bg [64 MB]</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$8,000 ransom]; date: 09/09/2023; records: 160,000</li>
+<li><strong>Kasida.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$8,000 ransom]; date: 09/09/2023</li>
+<li><strong>airelec.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$8,000 ransom]; date: 09/09/2023</li>
+<li><strong>Swipe.bg</strong> &mdash; private sector, Commerce; threat actor: RansomedVC [$50,000 ransom]; date: 04/09/2023</li>
+<li><strong>Multiple Bulgarian Sites [bezplatno.bg, bg.elmarkstore.eu, brigadiri.com, casioshop.bg, investclub.bg, comfort.bg, bgtime.tv, address.bg, stylewish.bg]</strong> &mdash; private sector, Commerce &amp; Media; threat actor: RansomedVC; date: 09/2023</li>
+<li><strong>Multiple BreachForums Leaks [A1 Telecom, baumit.bg, kasida.bg, pilini.bg, airelec.bg, bnm.bg, punto.bg, footshop.bg, districtshoes.bg, ecco.bg, myshoes.bg, ardes.bg, andrews.bg, popolo.bg, ebag.bg, mango.bg, dallbogg.bg, ilife.bg]</strong> &mdash; private sector, Commerce &amp; IT &amp; Telecom; threat actor: RansomedVC; date: 09/2023</li>
+<li><strong>I&amp;G Brokers</strong> (iandgbrokers.com) &mdash; private sector, Financial; threat actor: RansomedVC; date: 21/08/2023</li>
+<li><strong>Ministry of Interior</strong> (mvr.bg) &mdash; public sector, Public sector; threat actor: Crime [Forum member]; date: 16/08/2023</li>
+<li><strong>A1 Bulgaria</strong> (a1.bg) &mdash; private sector, IT &amp; Telecom; threat actor: Crime [Forum member]; date: 13/08/2023</li>
+<li><strong>Ministry of Culture and Foreign Affairs</strong> (culture-mfa.bg) &mdash; public sector, Public sector; threat actor: Crime [Forum member]; date: 04/08/2023</li>
+<li><strong>GERB Political Party</strong> (gerb.bg) &mdash; public sector, Public; threat actor: Lockbit3; date: 01/08/2023</li>
+<li><strong>Multiple Sites by 'crime'</strong> &mdash; private sector, Commerce &amp; Media &amp; Financial &amp; Public; threat actor: Crime [Forum member]; date: 08/2023</li>
+<li><strong>AutoCatalog.bg</strong> (autocatalog.bg) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Bulgarian Association of Supplementary Pension Security Companies</strong> (assoc.pension.bg) &mdash; private sector, Financial; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Rabota.bg</strong> (rabota.bg) &mdash; private sector, General Services; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Technical University Sofia e-learning</strong> (e-sopko.tu-sofia.bg) &mdash; public sector, Public sector; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>BG-Planet.com</strong> (bg-planet.com) &mdash; private sector, Media; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>EBC Brakes Bulgaria</strong> (ebcbrakes.bg) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Blog.bg</strong> (blog.bg) &mdash; private sector, Media; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Fagor Bulgaria</strong> (fagor.bg) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Patient.bg</strong> (patient.bg) &mdash; private sector, Healthcare &amp; Pharma; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>ESI Store</strong> (esistore.bg) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Sea Jobs Bulgaria</strong> (seajobs.bg) &mdash; private sector, General Services; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>DNT Bulgaria</strong> (dnt.bg) &mdash; private sector, Financial; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Linkstar Bulgaria</strong> (linkstar.bg) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Ski.bg</strong> (ski.bg) &mdash; private sector, Media; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>SuperPhone Bulgaria</strong> (superphone.bg) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>SMC-BG.com</strong> (smc-bg.com) &mdash; private sector, Other; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>IP Mart Bulgaria</strong> (ipmart-bg.com) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>BG Pochivka</strong> (bgpochivka.eu) &mdash; private sector, General Services; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Portokal Games</strong> (games.portokal-bg.net) &mdash; private sector, Media; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Iron Maiden Bulgaria Fan Club</strong> (ironmaiden-bg.com) &mdash; private sector, Media; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Meloman Bulgaria</strong> (meloman-bg.com) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Trimonium HR Recruitment</strong> (trimonium-bg.com) &mdash; private sector, General Services; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Bulgarian Property UK</strong> (bulgarianpropertyuk.com) &mdash; private sector, General Services; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Walkers Bulgaria Foundation</strong> (walkersbg.org) &mdash; private sector, General Services; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>BG Sail Enthusiasts</strong> (bg-sail.org) &mdash; private sector, General Services; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>Kniga BG Online Bookstore</strong> (knigabg.com) &mdash; private sector, Commerce; threat actor: Lucifer; date: 21/07/2023</li>
+<li><strong>blitz.bg</strong> (blitz.bg) &mdash; private sector, Media; threat actor: kisel228 [Forum member]; date: 07/2023</li>
+<li><strong>FastFood.bg</strong> (fastfood.bg) &mdash; private sector, General Services; threat actor: Ransomed.vc Affiliate; date: 06/2023; records: 12,000</li>
+<li><strong>SpiderSport.com</strong> &mdash; private sector, Commerce; threat actor: Tanaka [Forum member]; date: 11/03/2023</li>
+<li><strong>Toplina</strong> (pod-toplina.bg) &mdash; private sector, Financial; threat actor: 0x3a [Forum member]; date: 14/02/2023</li>
+<li><strong>Lev Ins</strong> (lev-ins.com) &mdash; private sector, Financial; threat actor: Naglite.com; date: 31/12/2022; records: 2,250,000</li>
+<li><strong>VarnaBroker.com</strong> (varnabroker.com) &mdash; private sector, Financial; threat actor: Chucky [Forum member]; date: 19/12/2021</li>
+<li><strong>audio-guide.bg</strong> &mdash; private sector, General Services; threat actor: RaidForums member; date: 16/12/2021</li>
+<li><strong>abv.bg</strong> &mdash; private sector, IT &amp; Telecom; threat actor: RaidForums member; date: 28/08/2021</li>
+<li><strong>MK Brokers</strong> (mkb.bg) &mdash; private sector, Financial; threat actor: LockBit ransomware; date: 20/08/2021</li>
+<li><strong>Daxy Financial Services</strong> (daxy.com) &mdash; private sector, Financial; threat actor: GOD user [Forum member]; date: 04/2021; records: 235,000</li>
+<li><strong>VIP Oferta Travel</strong> (vipoferta.bg) &mdash; private sector, Commerce; threat actor: GOD user [Forum member]; date: 04/2021; records: 350,000</li>
+<li><strong>Sladur.bg</strong> (sladur.bg) &mdash; private sector, Media; threat actor: Unidentified; date: 13/01/2021; records: 190,000</li>
+<li><strong>Freelance.bg</strong> (freelance.bg) &mdash; private sector, General Services; threat actor: Unidentified; date: 13/01/2021</li>
+<li><strong>Dell-bg.net</strong> (dell-bg.net) &mdash; private sector, Commerce; threat actor: Unidentified; date: 13/01/2021; records: 9,000</li>
+<li><strong>iCard.bg - 21GB</strong> &mdash; private sector, Financial; threat actor: Kyulev [Forum member]; date: 11/2020; records: 1,800</li>
+<li><strong>Estore.sbs.bg</strong> (estore.sbs.bg) &mdash; private sector, Industrial; threat actor: Unidentified; date: 25/10/2020; records: 9,000</li>
+<li><strong>Forcom-bg.com</strong> (forcom-bg.com) &mdash; private sector, Commerce; threat actor: Unidentified; date: 10/10/2020; records: 2,000</li>
+<li><strong>Econt</strong> (econt.bg) &mdash; private sector, Industrial &amp; Supply Chain; threat actor: Frog [Forum member]; date: 12/07/2020; records: 18,000</li>
+<li><strong>Generali.bg [861 file]</strong> &mdash; private sector, Financial; threat actor: Ics [Forum member]; date: 2020</li>
+<li><strong>offroad-bulgaria.com</strong> (offroad-bulgaria.com) &mdash; private sector, Media; threat actor: Unidentified; date: 28/10/2019</li>
+<li><strong>National Revenue Agency</strong> (nra.bg) &mdash; public sector, Public sector; threat actor: Naglite.com; date: 07/2019; records: 5,000,000</li>
+</ul>
+</section>
+</noscript>
+<!-- SEO-LIST:END -->
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a data-i18n="navLeaks" href="index.html">Leaks</a>
+                <a data-i18n="navStats" href="statistics.html">Statistics</a>
+                <a data-i18n="navAbout" href="about.html">About</a>
+                <a data-i18n="feedLink" href="data.json">Open data (JSON)</a>
+                <a href="https://github.com/Cyb3r-Pony/bulgarian-data-leaks" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
-        </div>
+            <div class="footer-note" id="footerNote">BG Data Leaks — for awareness, research and defence. See the Legal Disclaimer on the About page.</div>
+        </footer>
     </div>
 
     <!-- Evidence Lightbox Overlay -->
@@ -215,6 +430,6 @@
     <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 
     <script src="data.js?v=6cb5eba7"></script>
-    <script src="app.js?v=92ef057a"></script>
+    <script src="app.js?v=30562937"></script>
 </body>
 </html>

@@ -63,3 +63,29 @@ Built for learning, awareness, and professional portfolio demonstration.
 
 **The project is inspired by: https://bg-leaks.xyz/**
 
+
+---
+
+## Pages
+
+- `index.html` — Leaks (search, filters, sort, grid / timeline view)
+- `statistics.html` — leaks by sector, most active threat actors, leaks per month
+- `about.html` — purpose, method, legal disclaimer
+
+## Adding or editing leaks
+
+`data.json` is the **single source of truth**. Edit it (new entries need `name`, `sector`, `economicSector`, `threatActor`, `date`, `sourceUrl`; optional: `domain`, `records`, `dataTypes`, `evidenceImages`), then:
+
+```bash
+node scripts/build-data.js --touch   # validates, regenerates data.js + SEO list, stamps "last updated"
+```
+
+Evidence screenshots: put a WebP (max ~1800px wide) in `images/` and a ~480px-wide copy in `images/thumbs/` with the same file name.
+
+On every push that changes `data.json`, GitHub Actions re-runs the build and adds archive.org snapshots (`archiveUrl`) for new sources.
+
+### Archiving sources (archive.org)
+
+- Automatic for new entries (workflow **Archive sources**).
+- Backfill: *Actions → Archive sources → Run workflow* (set `max` to e.g. `300`).
+- Optional: add repository secrets `IA_ACCESS_KEY` / `IA_SECRET_KEY` (from https://archive.org/account/s3.php) to use the authenticated API with far higher limits.

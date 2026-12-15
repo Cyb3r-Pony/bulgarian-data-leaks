@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About BG Data Leaks — Bulgaria Database Leaks Tracker &amp; Legal Disclaimer</title>
+    <meta name="description" content="BG Data Leaks is a public, defensive resource that informs the Bulgarian cybersecurity community and strengthens cyber threat intelligence. Learn about our purpose, method and legal disclaimer.">
+    <meta name="keywords" content="about bg data leaks, bulgaria database leaks, database leaks bulgaria, bulgarian cybersecurity community, cyber threat intelligence bulgaria, legal disclaimer">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://bgdataleaks.xyz/about.html">
+
+    <meta property="og:title" content="About BG Data Leaks — Bulgaria Database Leaks Tracker">
+    <meta property="og:description" content="A public, defensive resource that informs the Bulgarian cybersecurity community and strengthens cyber threat intelligence.">
+    <meta property="og:url" content="https://bgdataleaks.xyz/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://bgdataleaks.xyz/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="BG Data Leaks">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About BG Data Leaks — Bulgaria Database Leaks Tracker">
+    <meta name="twitter:description" content="A public, defensive resource that informs the Bulgarian cybersecurity community and strengthens cyber threat intelligence.">
+    <meta name="twitter:image" content="https://bgdataleaks.xyz/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="mask-icon" href="favicon.svg" color="#ff2b3d">
+    <meta name="theme-color" content="#081522">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About BG Data Leaks",
+      "url": "https://bgdataleaks.xyz/about.html",
+      "description": "BG Data Leaks informs the Bulgarian cybersecurity community and strengthens cyber threat intelligence by cataloguing publicly reported data leaks.",
+      "isPartOf": { "@id": "https://bgdataleaks.xyz/#website" }
+    }
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=7cba9c09">
+</head>
+<body class="light">
+    <script>try{if(localStorage.getItem('bgdl-theme')==='dark')document.body.classList.remove('light');}catch(e){}</script>
+
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="nav-logo" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="BG Data Leaks — back to top" title="Back to top">
+                <img src="logo.svg" alt="BG Data Leaks" width="190" height="45">
+            </a>
+            <div class="nav-links">
+                <a id="navLeaks" href="index.html">Leaks</a>
+                <a id="navStats" href="statistics.html">Statistics</a>
+                <a id="navAbout" href="about.html" class="active" aria-current="page">About</a>
+            </div>
+            <div class="top-controls">
+                <button id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">☽</button>
+                <button class="btn lang-btn" onclick="toggleLanguage()" aria-label="Switch language">
+                    <span id="langBtn">БГ</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" id="top">
+        <header class="page-header">
+            <div class="header-scanline" aria-hidden="true"></div>
+            <div class="header-eyebrow" id="aboutEyebrow">// ABOUT</div>
+            <h1 id="aboutTitle" data-text="ABOUT BG DATA LEAKS">ABOUT BG DATA LEAKS</h1>
+            <div class="description" id="aboutSubtitle">A public, defensive threat-intelligence resource for Bulgaria</div>
+        </header>
+
+        <main class="about-content">
+            <section class="about-card">
+                <h2 class="about-card-title" id="purposeTitle">Our purpose</h2>
+                <p id="purposeP1">BG Data Leaks exists to inform the Bulgarian cybersecurity community and to strengthen cyber threat intelligence (CTI) in the country. By collecting publicly reported breaches in one searchable database, we make it easier for security teams, researchers, journalists and students to see who is being targeted, by whom, and how.</p>
+                <p id="purposeP2">Visibility drives defence: organisations can check whether they or their suppliers have been exposed, analysts can spot trends across sectors and threat actors, and citizens can better understand the risks to their personal data.</p>
+            </section>
+
+            <section class="about-card">
+                <h2 class="about-card-title" id="howTitle">How it works</h2>
+                <p id="howText">Every entry is curated by hand from publicly visible sources such as ransomware leak sites, underground forums and news reports. Each card links to its original source, lists the threat actor, date and, where known, the number of records and the types of data exposed. The full dataset is available as an open JSON feed.</p>
+                <p><a class="about-link" data-i18n="feedLink" href="data.json">Open data (JSON)</a></p>
+            </section>
+
+            <section class="about-card">
+                <h2 class="about-card-title" id="contributeTitle">Contribute</h2>
+                <p id="contributeText">Know about a leak that is missing, or spotted a mistake? Report it through our public form. Please share only public information about the incident, never the stolen data itself.</p>
+                <p><a class="btn report-btn about-btn" href="https://github.com/Cyb3r-Pony/bulgarian-data-leaks/issues/new?template=report-leak.yml" target="_blank" rel="noopener noreferrer">+ <span id="contributeBtn">Report a leak</span></a></p>
+            </section>
+
+            <section class="disclaimer" id="disclaimer">
+                <h2 class="disclaimer-title" id="disclaimerTitle">Legal Disclaimer</h2>
+                <div class="disclaimer-text" id="disclaimerText">
+                    This website does not engage in the acquisition, exfiltration, downloading, possession, hosting, access, consultation, redistribution, or disclosure of unlawfully obtained data. This platform indexes only publicly visible information posted by ransomware operators and open web sources without accessing or obtaining the underlying stolen content. The service is provided to support public awareness, legitimate research, and cyber-resilience. No stolen personal or confidential data is collected or distributed via this site.
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a data-i18n="navLeaks" href="index.html">Leaks</a>
+                <a data-i18n="navStats" href="statistics.html">Statistics</a>
+                <a data-i18n="navAbout" href="about.html">About</a>
+                <a data-i18n="feedLink" href="data.json">Open data (JSON)</a>
+                <a href="https://github.com/Cyb3r-Pony/bulgarian-data-leaks" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            <div class="footer-note" id="footerNote">BG Data Leaks — for awareness, research and defence. See the Legal Disclaimer on the About page.</div>
+        </footer>
+    </div>
+
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+    <script src="app.js?v=30562937"></script>
+</body>
+</html>
