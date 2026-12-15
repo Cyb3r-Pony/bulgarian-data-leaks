@@ -16,7 +16,8 @@ const leaks = [
             "images/stenik.webp",
             "images/stenik2.webp",
             "images/stenik3.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bulgarian-database",
@@ -29,7 +30,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.st/Thread-Selling-Bulgaria-Database",
         "evidenceImages": [
             "images/bulgarian_database.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "dallbogg-bg",
@@ -43,7 +45,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.st/Thread-DallBogg-bg-20k-greece-insurance-identity",
         "evidenceImages": [
             "images/dallbogg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "spidersport-com",
@@ -56,7 +59,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.st/Thread-Bulgaria-database%C2%A0-spidersport-com",
         "evidenceImages": [
             "images/spidersport.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "lira-bg",
@@ -69,7 +73,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.st/Thread-Bulgaria-lira-bg-Wordpress-Database",
         "evidenceImages": [
             "images/lira.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "mkb-bg",
@@ -83,7 +88,8 @@ const leaks = [
         "evidenceImages": [
             "images/mk_brokers_bank.webp",
             "images/mk_brokers_bank2.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "sportvision-bg",
@@ -98,7 +104,8 @@ const leaks = [
         "evidenceImages": [
             "images/sportvision.webp",
             "images/sportvision2.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "pilini-bg-64-mb",
@@ -113,7 +120,8 @@ const leaks = [
         "evidenceImages": [
             "images/pilini.webp",
             "images/pilini2.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "kasida-bg",
@@ -126,7 +134,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.st/Thread-kasida-bg",
         "evidenceImages": [
             "images/kasida.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "b2b-bulgaria",
@@ -139,7 +148,8 @@ const leaks = [
         "sourceUrl": "https://leakbase.la/threads/16198-b2b-bulgaria.33522/",
         "evidenceImages": [
             "images/b2b_bulgaria.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260911125239/https://leakbase.la/threads/16198-b2b-bulgaria.33522/"
     },
     {
         "id": "8hristo-com-162-mb",
@@ -152,7 +162,8 @@ const leaks = [
         "sourceUrl": "https://leakbase.la/threads/bulgaria-8hristo-com-162-mb.27792/",
         "evidenceImages": [
             "images/8hristo.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "douglas-bg-589-mb",
@@ -165,7 +176,8 @@ const leaks = [
         "sourceUrl": "https://leakbase.la/threads/bulgaria-douglas-bg-589-mb.27790/",
         "evidenceImages": [
             "images/douglas.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260911125244/https://leakbase.la/threads/bulgaria-douglas-bg-589-mb.27790/"
     },
     {
         "id": "lillydrogerie-bg-413-mb",
@@ -178,7 +190,8 @@ const leaks = [
         "sourceUrl": "https://leakbase.la/threads/bulgaria-shop-llillydrogerie-bg-413-mb.27787/",
         "evidenceImages": [
             "images/lillydrogerie.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "transcard-bg",
@@ -191,7 +204,8 @@ const leaks = [
         "sourceUrl": "https://leakbase.la/threads/transcard-bulgaria.31367/",
         "evidenceImages": [
             "images/transcard.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "ilife-bg",
@@ -204,7 +218,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.st/Thread-ilife-bg",
         "evidenceImages": [
             "images/ilife.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "eld-bg-578gb",
@@ -244,7 +259,8 @@ const leaks = [
         "sourceUrl": "https://x.com/H4ckManac/status/1760969176372421015",
         "evidenceImages": [
             "images/generali.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "icard-bg-21gb",
@@ -258,7 +274,8 @@ const leaks = [
         "sourceUrl": "https://bird.bg/en/hacker-breached-icard-and-published-the-personal-data-of-1800-individuals/",
         "evidenceImages": [
             "images/icard.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260908173315/https://bird.bg/en/hacker-breached-icard-and-published-the-personal-data-of-1800-individuals/"
     },
     {
         "id": "nra-bg",
@@ -273,7 +290,8 @@ const leaks = [
         "evidenceImages": [
             "images/nra.webp",
             "images/nra2.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20261207095152/https://haveibeenpwned.com/Breach/BulgarianNationalRevenueAgency"
     },
     {
         "id": "videnov-bg",
@@ -409,7 +427,8 @@ const leaks = [
         "sourceUrl": "https://www.predpriemach.com/threads/%D0%A5%D0%B0%D0%BA%D0%B5%D1%80%D1%81%D0%BA%D0%B0-%D0%B3%D1%80%D1%83%D0%BF%D0%B0-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0-%D0%B8%D0%B7%D1%82%D0%B5%D0%BA%D0%BB%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D0%B8-%D0%BE%D1%82-%D0%BD%D1%8F%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE-%D0%B1%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8-%D1%81%D0%B0%D0%B9%D1%82%D0%B0.91921/",
         "evidenceImages": [
             "images/multiple_bulgarian_sites.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20250917182913/https://www.predpriemach.com/threads/%D0%A5%D0%B0%D0%BA%D0%B5%D1%80%D1%81%D0%BA%D0%B0-%D0%B3%D1%80%D1%83%D0%BF%D0%B0-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0-%D0%B8%D0%B7%D1%82%D0%B5%D0%BA%D0%BB%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D0%B8-%D0%BE%D1%82-%D0%BD%D1%8F%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE-%D0%B1%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8-%D1%81%D0%B0%D0%B9%D1%82%D0%B0.91921/"
     },
     {
         "id": "multiple-breachforums-leaks-a1-telecom-b",
@@ -500,7 +519,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomware.live/id/aHJldS5ldUBmdW5rc2Vj",
         "evidenceImages": [
             "images/hreu.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260213170856/https://www.ransomware.live/id/aHJldS5ldUBmdW5rc2Vj"
     },
     {
         "id": "sac-justice-bg",
@@ -513,7 +533,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomware.live/id/U3VwcmVtZSBBZG1pbmlzdHJhdGl2ZSBDb3VydCBvZiBCdWxnYXJpYUByYW5zb21ob3VzZQ==",
         "evidenceImages": [
             "images/sac.justice.bg.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260908173315/https://www.ransomware.live/id/U3VwcmVtZSBBZG1pbmlzdHJhdGl2ZSBDb3VydCBvZiBCdWxnYXJpYUByYW5zb21ob3VzZQ=="
     },
     {
         "id": "smartmediagroup-eu",
@@ -540,7 +561,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomware.live/id/aW50cmFtYS1iZ0BzdG9ybW91cw==",
         "evidenceImages": [
             "images/intrama_bg.com.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260211015518/https://www.ransomware.live/id/aW50cmFtYS1iZ0BzdG9ybW91cw=="
     },
     {
         "id": "regasenergy-com",
@@ -553,7 +575,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomware.live/id/UmVnYXMgKHJlZ2FzZW5lcmd5LmNvbSlAbW9udGk=",
         "evidenceImages": [
             "images/regas_energy.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260908173316/https://www.ransomware.live/id/UmVnYXMgKHJlZ2FzZW5lcmd5LmNvbSlAbW9udGk="
     },
     {
         "id": "gerb-bg",
@@ -566,7 +589,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomware.live/id/Z2VyYi5iZ0Bsb2NrYml0Mw==",
         "evidenceImages": [
             "images/gerb.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "ecco-bg",
@@ -577,7 +601,8 @@ const leaks = [
         "threatActor": "RansomedVC [$15,000 ransom]",
         "date": "2023-09-26",
         "sourceUrl": "https://www.ransomware.live/id/ZWNjby5iZ0ByYW5zb21lZA==",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "districtshoes-bg",
@@ -588,7 +613,8 @@ const leaks = [
         "threatActor": "RansomedVC [$15,000 ransom]",
         "date": "2023-09-26",
         "sourceUrl": "https://www.ransomware.live/id/ZGlzdHJpY3RzaG9lcy5iZ0ByYW5zb21lZA==",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "footshop-bg",
@@ -599,7 +625,8 @@ const leaks = [
         "threatActor": "RansomedVC [$15,000 ransom]",
         "date": "2023-09-26",
         "sourceUrl": "https://www.ransomware.live/id/Zm9vdHNob3AuYmdAcmFuc29tZWQ=",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "mango-bg",
@@ -610,7 +637,8 @@ const leaks = [
         "threatActor": "RansomedVC [$15,000 ransom]",
         "date": "2023-09-26",
         "sourceUrl": "https://www.ransomware.live/id/bWFuZ28uYmdAcmFuc29tZWQ=",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bnm-bg",
@@ -621,7 +649,8 @@ const leaks = [
         "threatActor": "RansomedVC [$14,000 ransom]",
         "date": "2023-09-26",
         "sourceUrl": "https://www.ransomware.live/id/Ym5tLmJnQHJhbnNvbWVk",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "punto-bg",
@@ -632,7 +661,8 @@ const leaks = [
         "threatActor": "RansomedVC [$30,000 ransom]",
         "date": "2023-09-26",
         "sourceUrl": "https://www.ransomware.live/id/UHVudG8uYmdAcmFuc29tZWQ=",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "baumit-bg",
@@ -645,7 +675,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomware.live/id/QmF1bWl0IEJ1bGdhcmlhQHJhbnNvbWVk",
         "evidenceImages": [
             "images/baumit.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "swipe-bg",
@@ -656,7 +687,8 @@ const leaks = [
         "threatActor": "RansomedVC [$50,000 ransom]",
         "date": "2023-09-04",
         "sourceUrl": "https://www.ransomware.live/id/U3dpcGUuYmdAcmFuc29tZWQ=",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "airelec-bg",
@@ -667,7 +699,8 @@ const leaks = [
         "threatActor": "RansomedVC [$8,000 ransom]",
         "date": "2023-09-09",
         "sourceUrl": "https://www.ransomware.live/id/YWlyZWxlYy5iZ0ByYW5zb21lZA==",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "myshoes-bg",
@@ -678,7 +711,8 @@ const leaks = [
         "threatActor": "RansomedVC [$15,000 ransom]",
         "date": "2023-09-25",
         "sourceUrl": "https://www.breachsense.com/breaches/myshoes-data-breach/",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveUrl": "https://web.archive.org/web/20260813214028/https://www.breachsense.com/breaches/myshoes-data-breach/"
     },
     {
         "id": "ardes-bg",
@@ -689,7 +723,8 @@ const leaks = [
         "threatActor": "RansomedVC [$50,000 ransom]",
         "date": "2023-09-25",
         "sourceUrl": "https://www.ransomware.live/id/YXJkZXMuYmdAcmFuc29tZWQ=",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "popolo-bg",
@@ -700,7 +735,8 @@ const leaks = [
         "threatActor": "RansomedVC [$15,000 ransom]",
         "date": "2023-09-25",
         "sourceUrl": "https://www.ransomware.live/id/cG9wb2xvLmJnQHJhbnNvbWVk",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "andrews-bg",
@@ -711,7 +747,8 @@ const leaks = [
         "threatActor": "RansomedVC [$15,000 ransom]",
         "date": "2023-09-25",
         "sourceUrl": "https://www.ransomware.live/id/YW5kcmV3cy5iZ0ByYW5zb21lZA==",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "ebag-bg",
@@ -722,7 +759,8 @@ const leaks = [
         "threatActor": "RansomedVC [$15,000 ransom]",
         "date": "2023-09-25",
         "sourceUrl": "https://www.ransomware.live/id/ZWJhZy5iZ0ByYW5zb21lZA==",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "mbm-bg-com",
@@ -746,7 +784,8 @@ const leaks = [
         "threatActor": "RaidForums member",
         "date": "2021-08-28",
         "sourceUrl": "https://www.breachsense.com/breaches/abv-bg/",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "audio-guide-bg",
@@ -757,7 +796,8 @@ const leaks = [
         "threatActor": "RaidForums member",
         "date": "2021-12-16",
         "sourceUrl": "https://www.breachsense.com/breaches/audio-guide-bg/",
-        "evidenceImages": []
+        "evidenceImages": [],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "autocatalog-bg",
@@ -1226,7 +1266,8 @@ const leaks = [
         "sourceUrl": "https://data-wells.niamonx.io/Breach/Daxy.com",
         "evidenceImages": [
             "images/daxy.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "detelina-bg-com",
@@ -1516,7 +1557,8 @@ const leaks = [
         "sourceUrl": "https://data-wells.niamonx.io/Breach/VipOferta.bg",
         "evidenceImages": [
             "images/vipoferta.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "vsu-bg",
@@ -1633,7 +1675,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomlook.io/leaks",
         "evidenceImages": [
             "images/offroad-bulgaria.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20261127085435/https://www.ransomlook.io/leaks"
     },
     {
         "id": "shtora-bg",
@@ -1647,7 +1690,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomlook.io/leaks",
         "evidenceImages": [
             "images/shtora.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20261127085435/https://www.ransomlook.io/leaks"
     },
     {
         "id": "sladur-bg",
@@ -1661,7 +1705,8 @@ const leaks = [
         "sourceUrl": "https://www.techsolvency.com/passwords/hashes-org/leaks.txt",
         "evidenceImages": [
             "images/sladur.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20261207203421/https://www.techsolvency.com/passwords/hashes-org/leaks.txt"
     },
     {
         "id": "estore-sbs-bg",
@@ -1675,7 +1720,8 @@ const leaks = [
         "sourceUrl": "https://www.techsolvency.com/passwords/",
         "evidenceImages": [
             "images/estore.sbs.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260418202608/https://www.techsolvency.com/passwords/"
     },
     {
         "id": "freelance-bg",
@@ -1688,7 +1734,8 @@ const leaks = [
         "sourceUrl": "https://www.techsolvency.com/passwords/",
         "evidenceImages": [
             "images/freelance.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260418202608/https://www.techsolvency.com/passwords/"
     },
     {
         "id": "dell-bg-net",
@@ -1702,7 +1749,8 @@ const leaks = [
         "sourceUrl": "https://www.techsolvency.com/passwords/",
         "evidenceImages": [
             "images/dell-bg.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260418202608/https://www.techsolvency.com/passwords/"
     },
     {
         "id": "forcom-bg-com",
@@ -1716,7 +1764,8 @@ const leaks = [
         "sourceUrl": "https://www.techsolvency.com/passwords/",
         "evidenceImages": [
             "images/forcom-bg.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260418202608/https://www.techsolvency.com/passwords/"
     },
     {
         "id": "dentstore-bg",
@@ -1733,7 +1782,8 @@ const leaks = [
         "sourceUrl": "https://data-wells.niamonx.io/Breach/DentStore.bg",
         "evidenceImages": [
             "images/dentstore.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bania-bg",
@@ -1751,7 +1801,8 @@ const leaks = [
         "evidenceImages": [
             "images/bania.webp",
             "images/bania.bg.2.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "e-learning-econt-bg-com",
@@ -1764,7 +1815,8 @@ const leaks = [
         "sourceUrl": "https://data-wells.niamonx.io/Breach/E-learning.econt-bg.com",
         "evidenceImages": [
             "images/e-learning.econt-bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "varnabroker-com",
@@ -1777,7 +1829,8 @@ const leaks = [
         "sourceUrl": "https://leakbase.la/threads/varnabroker-com.877/",
         "evidenceImages": [
             "images/varnabroker.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bamf-bg",
@@ -1790,7 +1843,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/showthread.php?tid=180482&highlight=.bg",
         "evidenceImages": [
             "images/bamf.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "corporate-offex-bg",
@@ -1844,7 +1898,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/showthread.php?tid=181161&highlight=.bg",
         "evidenceImages": [
             "images/pangratz.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "superdoc-bg",
@@ -1875,7 +1930,8 @@ const leaks = [
         "evidenceImages": [
             "images/yavor1.webp",
             "images/yavor2.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20261212154605/https://www.segabg.com/hot/category-economy/ruska-hakerska-armiya-iznudva-institucii-i-firmi-po-cyal-svyat"
     },
     {
         "id": "tu-sofia-bg",
@@ -1888,7 +1944,8 @@ const leaks = [
         "sourceUrl": "https://www.segabg.com/hot/category-economy/ruska-hakerska-armiya-iznudva-institucii-i-firmi-po-cyal-svyat",
         "evidenceImages": [
             "images/yavor1.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20261212154605/https://www.segabg.com/hot/category-economy/ruska-hakerska-armiya-iznudva-institucii-i-firmi-po-cyal-svyat"
     },
     {
         "id": "bulgarian-isp-unknown",
@@ -1901,7 +1958,8 @@ const leaks = [
         "sourceUrl": "http://breachforums.hn/Thread-Internal-Access-to-Bulgaria-Internet-Provider",
         "evidenceImages": [
             "images/bulgaria_ISP.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "econt",
@@ -1953,7 +2011,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/showthread.php?tid=180447&highlight=.bg",
         "evidenceImages": [
             "images/a1.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "solarpro-bg",
@@ -1979,7 +2038,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/showthread.php?tid=101945&highlight=blitz.bg",
         "evidenceImages": [
             "images/blitz.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bulgarian-registry-agency",
@@ -1992,7 +2052,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/showthread.php?tid=170816&highlight=.bg",
         "evidenceImages": [
             "images/Bulgarian_Registry_Agency.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "fastfood-bg",
@@ -2009,7 +2070,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/showthread.php?tid=75316&highlight=.bg",
         "evidenceImages": [
             "images/FastFood.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "intime-bg",
@@ -2025,7 +2087,8 @@ const leaks = [
             "images/intime.bg.webp",
             "images/intime.bg_2.webp",
             "images/intime.bg_3.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "ozone-bg",
@@ -2041,7 +2104,8 @@ const leaks = [
             "images/ozone.bg.webp",
             "images/ozone.bg_2.webp",
             "images/ozone.bg_3.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "interlogistica-bg",
@@ -2055,7 +2119,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/Thread-DATABASE-Interlogistica-bg-Bulgaria-4MIL",
         "evidenceImages": [
             "images/interlogistica.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bulgariapropertylaw-com",
@@ -2068,7 +2133,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/Thread-COLLECTION-1200-Databases-Breached?highlight=bulgaria",
         "evidenceImages": [
             "images/bulgariapropertylaw.com.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "1win-com",
@@ -2081,7 +2147,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/Thread-DATABASE-Best-1win-com-Database-By-Country-Cleaned?highlight=bulgaria",
         "evidenceImages": [
             "images/1winbulgaria.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "mate-bg",
@@ -2094,7 +2161,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/Thread-MATE-BG-2023-Dump",
         "evidenceImages": [
             "images/mate.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "consento-bg",
@@ -2107,7 +2175,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.bf/Thread-SELLING-Bulgaria-Consento-32-6k",
         "evidenceImages": [
             "images/consento.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "virginiarecords-com",
@@ -2162,7 +2231,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.as/Thread-SELLING-store-bg-Bulgaria--188435",
         "evidenceImages": [
             "images/store.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "remington-bg",
@@ -2176,7 +2246,8 @@ const leaks = [
         "sourceUrl": "https://breachforums.as/Thread-VERIFIED-Bulgaria-Remington-BG-150-000-Rows?highlight=bulgaria",
         "evidenceImages": [
             "images/remington.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "beautyexpert-bg",
@@ -2189,7 +2260,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.su/Thread-DATABASE-Bulgaria-Free-DB-beautyexpert-bg?highlight=bulgaria",
         "evidenceImages": [
             "images/beautyexperts.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "imot-bg",
@@ -2203,7 +2275,8 @@ const leaks = [
         "evidenceImages": [
             "images/imot.bg-1.webp",
             "images/imot.bg-2.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "robusta-bg",
@@ -2234,7 +2307,8 @@ const leaks = [
         "evidenceImages": [
             "images/kupi-chasovnik.bg-1.webp",
             "images/kupi-chasovnik.bg-2.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20261010103834/https://x.com/DailyDarkWeb/status/2042243013347360988"
     },
     {
         "id": "bright-eng-com",
@@ -2248,7 +2322,8 @@ const leaks = [
         "evidenceImages": [
             "images/bright-eng.com-1.webp",
             "images/bright-eng.com-2.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "vp-brands-com",
@@ -2277,7 +2352,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.ru/Thread-DATABASE-147k-Bulgaria-https-www-bulgarianproperties-com-Active-real-estate-contacts-wit?highlight=bulgaria",
         "evidenceImages": [
             "images/bulgarianproperties.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bezplatno-bg",
@@ -2290,7 +2366,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.ru/Thread-Selling-bezplatno-bg-is-a-Classifieds-Marketplace-Website-in-Bulgaria?highlight=bulgaria",
         "evidenceImages": [
             "images/bezplatno.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bers-bg",
@@ -2303,7 +2380,8 @@ const leaks = [
         "sourceUrl": "https://www.ransomware.live/id/YkVSU0BEZWFkbG9jaw",
         "evidenceImages": [
             "images/bers.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260911125242/https://www.ransomware.live/id/YkVSU0BEZWFkbG9jaw"
     },
     {
         "id": "kalimancaribe-com",
@@ -2345,7 +2423,8 @@ const leaks = [
         "evidenceImages": [
             "images/eurohold.webp",
             "images/eurohold-2.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260928034314/https://www.ransomware.live/id/ZXVyb2hvbGQuYmdAa3J5Yml0"
     },
     {
         "id": "euroins-bg",
@@ -2359,7 +2438,8 @@ const leaks = [
         "evidenceImages": [
             "images/euroins.webp",
             "images/euroins-2.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20260908173315/https://www.ransomware.live/id/ZXVyb2lucy5iZ0BrcnliaXQ"
     },
     {
         "id": "phoenixpharma-bg",
@@ -2372,7 +2452,8 @@ const leaks = [
         "sourceUrl": "https://pwnforums.st/Thread-PHOENIX-Pharma-RS-BG",
         "evidenceImages": [
             "images/PHOENIX-Pharma.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "air-bg",
@@ -2385,7 +2466,8 @@ const leaks = [
         "sourceUrl": "https://pwnforums.st/Thread-air-bg-internal-personnel",
         "evidenceImages": [
             "images/air.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "dzi-bg",
@@ -2399,7 +2481,8 @@ const leaks = [
         "sourceUrl": "https://pwnforums.st/Thread-SELLING-DZI-Insurance-3-1M-Records?highlight=bulgaria",
         "evidenceImages": [
             "images/DZI-Insurance.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "bulgarian-insurance-company",
@@ -2413,7 +2496,8 @@ const leaks = [
         "sourceUrl": "https://darkforums.as/Thread-DATABASE-Bulgarian-Insurance-Company-Customer-Database-—-2-2M-Records-🇧🇬?highlight=bulgaria",
         "evidenceImages": [
             "images/Bulgarian-Insurance-2.2M.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "subra-bg",
@@ -2440,7 +2524,8 @@ const leaks = [
         "sourceUrl": "https://bf.st/Thread-BONEX-BG-BULGARIAN-CRYPTO-PLATFORM-26K",
         "evidenceImages": [
             "images/bonex.bg.webp"
-        ]
+        ],
+        "archiveUrl": "https://web.archive.org/web/20261002000429/https://bf.st/Thread-BONEX-BG-BULGARIAN-CRYPTO-PLATFORM-26K"
     },
     {
         "id": "konicaminolta-bg",
@@ -2453,7 +2538,8 @@ const leaks = [
         "sourceUrl": "https://x.com/FalconFeedsio/status/2098388025273450521",
         "evidenceImages": [
             "images/konicaminolta.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "dfz-bg",
@@ -2466,7 +2552,8 @@ const leaks = [
         "sourceUrl": "https://pwnforums.st/Thread-SELLING-State-Fund-Agriculture-88k-Bulgaria?highlight=bulgaria",
         "evidenceImages": [
             "images/dfz.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "generali-bg",
@@ -2480,7 +2567,8 @@ const leaks = [
         "sourceUrl": "https://pwnforums.st/Thread-SELLING-Generali-Insurance-Bulgaria-1-2M-Records?highlight=bulgaria",
         "evidenceImages": [
             "images/generali.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "mareshki-com",
@@ -2594,7 +2682,8 @@ const leaks = [
             "images/toplivo.bg-1.webp",
             "images/toplivo.bg-2.webp",
             "images/toplivo.bg-3.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     },
     {
         "id": "systemsoft-info",
@@ -2624,6 +2713,7 @@ const leaks = [
         "sourceUrl": "https://pwnforums.st/Thread-DOCUMENTS-inv-bg-SasS-customers-invoises-internal-docs?pid=1541565#pid1541565",
         "evidenceImages": [
             "images/inv.bg.webp"
-        ]
+        ],
+        "archiveFailed": "2026-12-15"
     }
 ];
