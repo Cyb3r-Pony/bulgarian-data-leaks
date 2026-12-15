@@ -29,6 +29,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="mask-icon" href="favicon.svg" color="#ff2b3d">
     <meta name="theme-color" content="#0b0e13">
+    <link rel="alternate" type="application/json" href="data.json" title="BG Data Leaks feed">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -91,6 +92,7 @@
             </div>
         </div>
 
+        <div class="stats-row">
         <!-- Sector analysis chart -->
         <div class="stats-section" id="sectionSector">
             <div class="stats-header">
@@ -106,6 +108,24 @@
                 <div id="sectorChart" class="sector-bars" role="img" aria-label="Bar chart of data leaks by economic sector"></div>
             </div>
             <div class="chart-legend" id="chartLegend"></div>
+        </div>
+
+        <!-- Top threat actors chart -->
+        <div class="stats-section" id="sectionActors">
+            <div class="stats-header">
+                <div class="stats-eyebrow" id="actorsEyebrow">// THREAT ACTORS</div>
+                <h2 class="stats-title" id="actorsTitle">Most Active Threat Actors</h2>
+                <div class="stats-subtitle" id="actorsSubtitle">Groups and forum members behind the most tracked leaks</div>
+                <button class="stats-toggle" onclick="toggleSection('actors')" title="Collapse section" aria-expanded="true">
+                    <span class="stats-toggle-icon">▼</span>
+                </button>
+            </div>
+            <div class="chart-container">
+                <div class="chart-scanline" aria-hidden="true"></div>
+                <div id="actorsChart" class="sector-bars" aria-label="Bar chart of the most active threat actors"></div>
+            </div>
+            <div class="chart-legend" id="actorsLegend"></div>
+        </div>
         </div>
 
         <!-- Breach timeline chart -->
@@ -139,6 +159,7 @@
             <div class="view-group">
                 <button class="btn view-btn active" id="viewGrid" onclick="toggleView('grid')" title="Grid view">▦ <span id="btnGrid">Grid</span></button>
                 <button class="btn view-btn" id="viewTimeline" onclick="toggleView('timeline')" title="Timeline view">◈ <span id="btnTimeline">Timeline</span></button>
+                <a class="btn view-btn report-btn" href="https://github.com/Cyb3r-Pony/bulgarian-data-leaks/issues/new?template=report-leak.yml" target="_blank" rel="noopener noreferrer">+ <span id="btnReport">Report a leak</span></a>
             </div>
         </div>
 
@@ -156,6 +177,15 @@
                     placeholder="Enter company name or domain..."
                     oninput="handleSearch()"
                 >
+            </div>
+            <div class="sort-row">
+                <label for="sortSelect" id="sortLabel">Sort by</label>
+                <select id="sortSelect" class="sort-select" onchange="setSort(this.value)">
+                    <option value="date-desc" id="optNewest">Newest first</option>
+                    <option value="date-asc" id="optOldest">Oldest first</option>
+                    <option value="records-desc" id="optRecords">Most records</option>
+                    <option value="name-asc" id="optName">Name A–Z</option>
+                </select>
             </div>
             <div class="search-results-count" id="searchResults"></div>
         </div>
@@ -177,6 +207,9 @@
             <button class="evidence-lightbox-close" onclick="closeEvidenceOverlay()" aria-label="Close">×</button>
             <img class="evidence-lightbox-image" id="lightboxImage" src="" alt="">
         </div>
+        <button class="lb-nav lb-prev" onclick="stepLightbox(-1)" aria-label="Previous image">‹</button>
+        <button class="lb-nav lb-next" onclick="stepLightbox(1)" aria-label="Next image">›</button>
+        <div class="lb-counter" id="lbCounter"></div>
     </div>
 
     <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>

@@ -1,0 +1,71 @@
+name: Report a leak
+description: Suggest a new Bulgarian data leak for the database
+title: "[Leak] "
+labels: ["new-leak"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping! Please submit **only publicly visible information** (forum posts, ransomware blogs, news).
+        **Do not upload or link to the stolen data itself.**
+  - type: input
+    id: name
+    attributes:
+      label: Company / organisation name
+      placeholder: "e.g. Example Ltd"
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      placeholder: "example.bg"
+  - type: dropdown
+    id: sector
+    attributes:
+      label: Sector
+      options: [Private, Public]
+    validations:
+      required: true
+  - type: input
+    id: threat_actor
+    attributes:
+      label: Threat actor / forum member
+      placeholder: "e.g. TrojaSec, or 'Unknown'"
+  - type: input
+    id: date
+    attributes:
+      label: Date of the leak
+      description: YYYY-MM-DD (or YYYY-MM if the exact day is unknown)
+      placeholder: "2026-12-01"
+    validations:
+      required: true
+  - type: input
+    id: records
+    attributes:
+      label: Number of records (if stated)
+      placeholder: "e.g. 214064"
+  - type: input
+    id: data_types
+    attributes:
+      label: Data types exposed (if known)
+      placeholder: "e.g. emails, phone numbers, invoices"
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Forum thread, ransomware blog entry, news article...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Drag in a screenshot of the public post. Redact any personal data.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am not sharing the stolen data itself, only public information about the incident.
+          required: true

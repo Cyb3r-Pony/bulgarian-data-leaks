@@ -1,8 +1,7 @@
 let currentLang = 'en';
 let currentFilter = 'all';
 let searchQuery = '';
-let currentPage = 1;
-const ITEMS_PER_PAGE = 20;
+let currentSort = 'date-desc';
 let currentView = 'grid'; // 'grid' | 'timeline'
 
 function toggleSection(id) {
@@ -18,7 +17,7 @@ function toggleSection(id) {
 }
 
 function restoreSections() {
-    ['sector', 'timeline'].forEach(id => {
+    ['sector', 'actors', 'timeline'].forEach(id => {
         try {
             const val = localStorage.getItem('bgdl-section-' + id);
             if (val === '0') {
@@ -90,7 +89,24 @@ const translations = {
         nextPage: 'Next →',
         timelineEyebrow: '// BREACH TIMELINE',
         timelineTitle: 'Leaks per Month',
-        timelineSubtitle: 'Monthly breach frequency over time'
+        timelineSubtitle: 'Monthly breach frequency over time',
+        records: 'Records',
+        dataTypes: 'Data',
+        copyLink: 'Copy link',
+        linkCopied: 'Link copied',
+        reportLeak: 'Report a leak',
+        sortBy: 'Sort by',
+        sortNewest: 'Newest first',
+        sortOldest: 'Oldest first',
+        sortRecords: 'Most records',
+        sortName: 'Name A–Z',
+        actorsEyebrow: '// THREAT ACTORS',
+        actorsTitle: 'Most Active Threat Actors',
+        actorsSubtitle: 'Groups and forum members behind the most tracked leaks',
+        actorsTracked: 'actors tracked',
+        topActor: 'Most active',
+        unattributed: 'unattributed',
+        clickToSearch: 'Click to filter leaks'
     },
     bg: {
         mainTitle: 'ИЗТИЧАНЕ НА ДАННИ В БЪЛГАРИЯ',
@@ -132,7 +148,24 @@ const translations = {
         nextPage: 'Следваща →',
         timelineEyebrow: '// ВРЕМЕВА ЛИНИЯ',
         timelineTitle: 'Изтичания по Месец',
-        timelineSubtitle: 'Месечна честота на пробивите'
+        timelineSubtitle: 'Месечна честота на пробивите',
+        records: 'Записи',
+        dataTypes: 'Данни',
+        copyLink: 'Копирай линк',
+        linkCopied: 'Линкът е копиран',
+        reportLeak: 'Подай изтичане',
+        sortBy: 'Подреди по',
+        sortNewest: 'Най-нови',
+        sortOldest: 'Най-стари',
+        sortRecords: 'Най-много записи',
+        sortName: 'Име А–Я',
+        actorsEyebrow: '// ЗАПЛАХИ',
+        actorsTitle: 'Най-активни извършители',
+        actorsSubtitle: 'Групи и форумни потребители зад най-много изтичания',
+        actorsTracked: 'проследени извършители',
+        topActor: 'Най-активен',
+        unattributed: 'без извършител',
+        clickToSearch: 'Кликни за филтриране'
     }
 };
 
@@ -253,8 +286,18 @@ function updateTranslations() {
     if (timelineTitleEl) timelineTitleEl.textContent = t.timelineTitle || 'Leaks per Month';
     const timelineSubtitleEl = document.getElementById('timelineSubtitle');
     if (timelineSubtitleEl) timelineSubtitleEl.textContent = t.timelineSubtitle || 'Monthly breach frequency over time';
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('actorsEyebrow', t.actorsEyebrow);
+    setTxt('actorsTitle', t.actorsTitle);
+    setTxt('actorsSubtitle', t.actorsSubtitle);
+    setTxt('btnReport', t.reportLeak);
+    setTxt('sortLabel', t.sortBy);
+    [['optNewest','sortNewest'],['optOldest','sortOldest'],['optRecords','sortRecords'],['optName','sortName']]
+        .forEach(([id, k]) => setTxt(id, t[k]));
+    setLastUpdated();
     renderLeaks();
     renderChart();
+    renderActorsChart();
 }
 
 function animateCounter(element, target, duration = 2000) {
@@ -283,7 +326,6 @@ function updateCounters() {
 
 function handleSearch() {
     searchQuery = document.getElementById('searchInput').value.toLowerCase();
-    currentPage = 1;
     renderLeaks();
 }
 
@@ -292,27 +334,48 @@ function filterLeaks(filter) {
     const buttons = document.querySelectorAll('.filter-group .btn');
     buttons.forEach(btn => btn.classList.remove('active'));
     event.target.closest('.btn').classList.add('active');
-    currentPage = 1;
     renderLeaks();
 }
 
 function toggleView(view) {
     currentView = view;
-    currentPage = 1;
     document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
     const target = document.getElementById(view === 'grid' ? 'viewGrid' : 'viewTimeline');
     if (target) target.classList.add('active');
     renderLeaks();
 }
 
+function thumbPath(p) {
+    return p.replace(/(^|\/)([^\/]+)$/, '$1thumbs/$2');
+}
+
+function fmtNum(n) {
+    return Number(n).toLocaleString('en-US');
+}
+
+const MAX_THUMBS = 3;
+
 function buildLeakCard(leak, t) {
-    const hasValidEvidence = leak.evidenceImages &&
-        Array.isArray(leak.evidenceImages) && leak.evidenceImages.length > 0;
-    const evidenceHTML = hasValidEvidence ? leak.evidenceImages.map(imgPath => `
-        <img src="${imgPath}" alt="Evidence" style="width:100%;height:auto;border:1px solid rgba(120,130,145,0.3);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,0.45);">
-    `).join('') : '';
+    const imgs = (leak.evidenceImages || []).filter(Boolean);
+    const thumbs = imgs.slice(0, MAX_THUMBS).map((p, i) => {
+        const more = (i === MAX_THUMBS - 1 && imgs.length > MAX_THUMBS)
+            ? `<span class="ev-more">+${imgs.length - MAX_THUMBS}</span>` : '';
+        return `<button type="button" class="ev-thumb" data-leak="${leak.id}" data-i="${i}" aria-label="${t.evidence} ${i + 1}">
+                    <img src="${thumbPath(p)}" alt="" loading="lazy" decoding="async">${more}<span class="ev-zoom" aria-hidden="true">⤢</span>
+                </button>`;
+    }).join('');
+    const recordsRow = leak.records ? `
+                <div class="info-row">
+                    <span class="info-label">${t.records}:</span>
+                    <span class="info-value records-value">${fmtNum(leak.records)}</span>
+                </div>` : '';
+    const dataRow = (leak.dataTypes && leak.dataTypes.length) ? `
+                <div class="info-row">
+                    <span class="info-label">${t.dataTypes}:</span>
+                    <span class="info-value data-chips">${leak.dataTypes.map(d => `<span class="data-chip">${escapeHtml(d)}</span>`).join('')}</span>
+                </div>` : '';
     return `
-        <div class="leak-card">
+        <div class="leak-card" id="leak-${leak.id}">
             <div class="leak-header">
                 <div>
                     <div class="leak-title">${leak.name}</div>
@@ -331,17 +394,24 @@ function buildLeakCard(leak, t) {
                 <div class="info-row">
                     <span class="info-label">${t.date}:</span>
                     <span class="info-value">${formatDate(leak.date)}</span>
-                </div>
+                </div>${recordsRow}${dataRow}
             </div>
-            ${hasValidEvidence ? `
+            ${imgs.length ? `
             <div class="evidence-section">
-                <div class="evidence-title">${t.evidence}</div>
-                <div class="evidence-images">${evidenceHTML}</div>
+                <div class="evidence-title">${t.evidence} <span class="evidence-count">${imgs.length}</span></div>
+                <div class="ev-thumbs">${thumbs}</div>
             </div>` : ''}
-            <a href="${leak.sourceUrl}" target="_blank" class="source-link">${t.viewSource} →</a>
+            <div class="leak-actions">
+                <a href="${leak.sourceUrl}" target="_blank" rel="noopener noreferrer" class="source-link">${t.viewSource} →</a>
+                <button type="button" class="share-btn" data-id="${leak.id}" title="${t.copyLink}" aria-label="${t.copyLink}">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
         </div>
     `;
 }
+
+function hasDate(l) { return l.date && l.date !== 'Unknown' && l.date.trim() !== ''; }
 
 function getFilteredSorted() {
     let filtered = currentFilter === 'all' ? [...leaks] : leaks.filter(l => l.sector === currentFilter);
@@ -349,18 +419,32 @@ function getFilteredSorted() {
         filtered = filtered.filter(l =>
             l.name.toLowerCase().includes(searchQuery) ||
             (l.domain || '').toLowerCase().includes(searchQuery) ||
-            (l.threatActor || '').toLowerCase().includes(searchQuery)
+            (l.threatActor || '').toLowerCase().includes(searchQuery) ||
+            (l.dataTypes || []).some(d => d.toLowerCase().includes(searchQuery))
         );
     }
-    filtered.sort((a, b) => {
-        const hasA = a.date && a.date !== 'Unknown' && a.date.trim() !== '';
-        const hasB = b.date && b.date !== 'Unknown' && b.date.trim() !== '';
-        if (!hasA && !hasB) return 0;
-        if (!hasA) return 1;
-        if (!hasB) return -1;
+    const byDateDesc = (a, b) => {
+        if (!hasDate(a) && !hasDate(b)) return 0;
+        if (!hasDate(a)) return 1;
+        if (!hasDate(b)) return -1;
         return new Date(b.date) - new Date(a.date);
-    });
+    };
+    const byDateAsc = (a, b) => {
+        if (!hasDate(a) && !hasDate(b)) return 0;
+        if (!hasDate(a)) return 1;
+        if (!hasDate(b)) return -1;
+        return new Date(a.date) - new Date(b.date);
+    };
+    if (currentSort === 'date-asc') filtered.sort(byDateAsc);
+    else if (currentSort === 'records-desc') filtered.sort((a, b) => (b.records || 0) - (a.records || 0) || byDateDesc(a, b));
+    else if (currentSort === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
+    else filtered.sort(byDateDesc);
     return filtered;
+}
+
+function setSort(value) {
+    currentSort = value;
+    renderLeaks();
 }
 
 function renderLeaks() {
@@ -394,49 +478,10 @@ function renderLeaks() {
     container.classList.add('leak-grid');
     container.classList.remove('leak-timeline-host');
 
-    // Grid view: show all cards (no pagination)
-    currentPage = 1;
+    // Grid view: show all cards
     container.innerHTML = filtered.map(leak => buildLeakCard(leak, t)).join('');
-    setupEvidenceClickHandlers();
     document.getElementById('paginationContainer').innerHTML = '';
     updateURL();
-}
-
-function renderPagination(totalPages) {
-    const container = document.getElementById('paginationContainer');
-    if (!container) return;
-    if (totalPages <= 1) { container.innerHTML = ''; return; }
-
-    const t = translations[currentLang];
-    let html = '<div class="pagination">';
-    html += `<button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>${t.prevPage || '← Prev'}</button>`;
-
-    const range = [];
-    for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
-        range.push(i);
-    }
-    if (range[0] > 1) {
-        html += `<button class="page-btn" onclick="goToPage(1)">1</button>`;
-        if (range[0] > 2) html += `<span class="page-ellipsis">…</span>`;
-    }
-    range.forEach(i => {
-        html += `<button class="page-btn${i === currentPage ? ' active' : ''}" onclick="goToPage(${i})">${i}</button>`;
-    });
-    if (range[range.length - 1] < totalPages) {
-        if (range[range.length - 1] < totalPages - 1) html += `<span class="page-ellipsis">…</span>`;
-        html += `<button class="page-btn" onclick="goToPage(${totalPages})">${totalPages}</button>`;
-    }
-    html += `<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>${t.nextPage || 'Next →'}</button>`;
-    html += '</div>';
-    container.innerHTML = html;
-}
-
-function goToPage(page) {
-    if (page < 1) return;
-    currentPage = page;
-    renderLeaks();
-    const leakTop = document.getElementById('leaksContainer').offsetTop;
-    window.scrollTo({ top: leakTop - 100, behavior: 'smooth' });
 }
 
 function renderTimelineView(filtered, container, t) {
@@ -532,42 +577,50 @@ function updateURL() {
     const params = new URLSearchParams();
     if (currentFilter !== 'all') params.set('filter', currentFilter);
     if (searchQuery) params.set('search', searchQuery);
-    if (currentPage > 1) params.set('page', String(currentPage));
+    if (currentSort !== 'date-desc') params.set('sort', currentSort);
     if (currentView !== 'grid') params.set('view', currentView);
     const qs = params.toString();
     try {
-        history.replaceState({}, '', qs ? '?' + qs : window.location.pathname);
+        history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
     } catch(e) {}
+}
+
+function setActiveButtons() {
+    document.querySelectorAll('.filter-group .btn').forEach(btn => btn.classList.remove('active'));
+    const ids = { all: 'btnAll', public: 'btnPublic', private: 'btnPrivate' };
+    const el = document.getElementById(ids[currentFilter]);
+    if (el) el.closest('.btn').classList.add('active');
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    const vb = document.getElementById(currentView === 'timeline' ? 'viewTimeline' : 'viewGrid');
+    if (vb) vb.classList.add('active');
+    const sel = document.getElementById('sortSelect');
+    if (sel) sel.value = currentSort;
+    const inp = document.getElementById('searchInput');
+    if (inp) inp.value = searchQuery;
 }
 
 function readURLParams() {
     try {
         const params = new URLSearchParams(window.location.search);
-        if (params.get('filter') && ['all','public','private'].includes(params.get('filter'))) {
-            currentFilter = params.get('filter');
-            // Update active filter button
-            document.querySelectorAll('.filter-group .btn').forEach(btn => btn.classList.remove('active'));
-            const ids = { all: 'btnAll', public: 'btnPublic', private: 'btnPrivate' };
-            const el = document.getElementById(ids[currentFilter]);
-            if (el) el.closest('.btn').classList.add('active');
-        }
-        if (params.get('search')) {
-            searchQuery = params.get('search');
-            const inp = document.getElementById('searchInput');
-            if (inp) inp.value = searchQuery;
-        }
-        if (params.get('page')) {
-            currentPage = Math.max(1, parseInt(params.get('page')) || 1);
-        }
-        if (params.get('view') === 'timeline') {
-            currentView = 'timeline';
-            document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-            const tBtn = document.getElementById('viewTimeline');
-            if (tBtn) tBtn.classList.add('active');
-            const gBtn = document.getElementById('viewGrid');
-            if (gBtn) gBtn.classList.remove('active');
-        }
+        if (['all','public','private'].includes(params.get('filter'))) currentFilter = params.get('filter');
+        if (params.get('search')) searchQuery = params.get('search').toLowerCase();
+        if (['date-desc','date-asc','records-desc','name-asc'].includes(params.get('sort'))) currentSort = params.get('sort');
+        if (params.get('view') === 'timeline') currentView = 'timeline';
+        setActiveButtons();
     } catch(e) {}
+}
+
+function resetFilters() {
+    currentFilter = 'all';
+    searchQuery = '';
+    currentView = 'grid';
+    setActiveButtons();
+}
+
+function setLastUpdated() {
+    const lastDate = getLastUpdated();
+    const el = document.getElementById('lastUpdated');
+    if (lastDate && el) el.textContent = `${translations[currentLang].lastUpdated}: ${formatDate(lastDate)}`;
 }
 
 function renderBreachTimeline() {
@@ -607,6 +660,72 @@ function renderBreachTimeline() {
                 </div>
             </div>`;
     }).join('');
+}
+
+function normalizeActor(raw) {
+    let a = (raw || '').replace(/\[[^\]]*\]/g, '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    if (!a) return null;
+    const low = a.toLowerCase();
+    if (['unknown', 'unidentified', 'n/a', 'raidforums member'].includes(low)) return null;
+    const alias = { 'lockbit ransomware': 'LockBit', 'ransomed.vc affiliate': 'RansomedVC' };
+    return alias[low] || a;
+}
+
+function renderActorsChart() {
+    const t = translations[currentLang];
+    const chart = document.getElementById('actorsChart');
+    if (!chart) return;
+    const counts = {};
+    let unattributed = 0;
+    leaks.forEach(l => {
+        const a = normalizeActor(l.threatActor);
+        if (!a) { unattributed++; return; }
+        counts[a] = (counts[a] || 0) + 1;
+    });
+    const all = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const top = all.slice(0, 10);
+    const max = top.length ? top[0][1] : 0;
+    chart.innerHTML = top.map(([name, count], i) => {
+        const pct = max ? (count / max) * 100 : 0;
+        const ratio = max ? count / max : 0;
+        const tier = ratio > 0.6 ? 'high' : ratio > 0.3 ? 'medium' : 'low';
+        const delay = Math.min(i * 60, 700);
+        return `
+            <button type="button" class="sector-bar actor-bar" style="--bar-delay:${delay}ms" data-actor="${escapeHtml(name)}" title="${t.clickToSearch}">
+                <div class="sector-bar-label" title="${escapeHtml(name)}">${escapeHtml(name)}</div>
+                <div class="sector-bar-track">
+                    <div class="sector-bar-fill ${tier}" style="width:${pct}%"><span class="sector-bar-tip"></span></div>
+                    <span class="sector-bar-count">${count}</span>
+                </div>
+            </button>`;
+    }).join('') || `<div class="sector-bars-empty">${t.noLeaks}</div>`;
+    const legend = document.getElementById('actorsLegend');
+    if (legend && top.length) {
+        legend.innerHTML = `
+            <div class="chart-summary">
+                <div class="chart-summary-item">
+                    <span class="chart-summary-value">${all.length}</span>
+                    <span class="chart-summary-label">${t.actorsTracked}</span>
+                </div>
+                <div class="chart-summary-divider"></div>
+                <div class="chart-summary-item">
+                    <span class="chart-summary-label">${t.topActor}</span>
+                    <span class="chart-summary-top">${escapeHtml(top[0][0])} · ${top[0][1]}</span>
+                </div>
+                <div class="chart-summary-divider"></div>
+                <div class="chart-summary-item">
+                    <span class="chart-summary-value">${unattributed}</span>
+                    <span class="chart-summary-label">${t.unattributed}</span>
+                </div>
+            </div>`;
+    }
+}
+
+function searchActor(name) {
+    const inp = document.getElementById('searchInput');
+    inp.value = name;
+    handleSearch();
+    inp.closest('.search-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // Escape HTML to safely inject sector labels
@@ -699,60 +818,94 @@ function renderChart() {
     }
 }
 
-// Evidence Lightbox Functions
-function openEvidenceOverlay(imageSrc, imageAlt) {
-    const overlay = document.getElementById('evidenceLightbox');
+// Evidence Lightbox (gallery)
+let lbImages = [];
+let lbIndex = 0;
+
+function showLightboxImage() {
     const image = document.getElementById('lightboxImage');
-    
-    image.src = imageSrc;
-    image.alt = imageAlt || 'Evidence Image';
-    
-    overlay.classList.add('active');
+    image.src = lbImages[lbIndex];
+    image.alt = 'Evidence ' + (lbIndex + 1);
+    const multi = lbImages.length > 1;
+    document.querySelectorAll('.lb-nav').forEach(b => b.style.display = multi ? 'flex' : 'none');
+    const counter = document.getElementById('lbCounter');
+    counter.style.display = multi ? 'block' : 'none';
+    counter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
+}
+
+function openEvidenceOverlay(images, index) {
+    lbImages = images;
+    lbIndex = index || 0;
+    showLightboxImage();
+    document.getElementById('evidenceLightbox').classList.add('active');
     document.body.classList.add('lightbox-active');
 }
 
-function closeEvidenceOverlay() {
-    const overlay = document.getElementById('evidenceLightbox');
-    
-    overlay.classList.remove('active');
-    document.body.classList.remove('lightbox-active');
+function stepLightbox(d) {
+    if (lbImages.length < 2) return;
+    lbIndex = (lbIndex + d + lbImages.length) % lbImages.length;
+    showLightboxImage();
 }
 
-// Setup click handlers for evidence images after leaks are rendered
-function setupEvidenceClickHandlers() {
-    const evidenceImages = document.querySelectorAll('.evidence-images img');
-    
-    evidenceImages.forEach(img => {
-        // Remove existing click handler if any
-        img.onclick = null;
-        
-        // Add click handler
-        img.addEventListener('click', function(e) {
-            e.stopPropagation();
-            openEvidenceOverlay(this.src, this.alt);
-        });
-    });
+function closeEvidenceOverlay() {
+    document.getElementById('evidenceLightbox').classList.remove('active');
+    document.body.classList.remove('lightbox-active');
 }
 
 // Click outside image to close
 document.getElementById('evidenceLightbox').addEventListener('click', function(e) {
-    if (e.target === this) {
-        closeEvidenceOverlay();
-    }
+    if (e.target === this) closeEvidenceOverlay();
 });
 
-// ESC key to close
+// Keyboard: ESC closes, arrows browse
 document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' || e.key === 'Esc') {
-        const overlay = document.getElementById('evidenceLightbox');
-        if (overlay.classList.contains('active')) {
-            closeEvidenceOverlay();
-        }
-    }
+    if (!document.getElementById('evidenceLightbox').classList.contains('active')) return;
+    if (e.key === 'Escape' || e.key === 'Esc') closeEvidenceOverlay();
+    else if (e.key === 'ArrowLeft') stepLightbox(-1);
+    else if (e.key === 'ArrowRight') stepLightbox(1);
 });
+
+// Share: copy a direct link to a card
+function showToast(msg) {
+    let el = document.getElementById('toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+function copyLeakLink(id, btn) {
+    const url = window.location.href.split('#')[0].split('?')[0] + '#' + id;
+    const done = () => {
+        showToast(translations[currentLang].linkCopied);
+        if (btn) { btn.classList.add('copied'); setTimeout(() => btn.classList.remove('copied'), 1500); }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+    } else {
+        fallbackCopy(url, done);
+    }
+}
+
+function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); cb(); } catch(e) {}
+    document.body.removeChild(ta);
+}
+
+function focusHashCard(id) {
+    const el = id && document.getElementById('leak-' + id);
+    if (!el) return;
+    el.scrollIntoView({ block: 'center' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 2600);
+}
 
 // Initialize the page when DOM is ready
-// Data is already loaded from data.js
+// Data is loaded from data.js (generated from data.json)
 document.addEventListener('DOMContentLoaded', function() {
     // Restore saved theme
     try {
@@ -763,30 +916,40 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     } catch(e) {}
 
-    // Apply URL params before first render
+    // Apply URL params before first render; a #card link always shows that card
     readURLParams();
+    let hashId = '';
+    try { hashId = decodeURIComponent(window.location.hash.slice(1)); } catch(e) {}
+    if (hashId && leaks.some(l => l.id === hashId)) resetFilters(); else hashId = '';
     restoreSections();
-
-    // Last updated timestamp
-    const lastDate = getLastUpdated();
-    if (lastDate) {
-        const t = translations[currentLang];
-        const luEl = document.getElementById('lastUpdated');
-        if (luEl) luEl.textContent = `${t.lastUpdated || 'Last updated'}: ${formatDate(lastDate)}`;
-    }
+    setLastUpdated();
 
     updateCounters();
     renderLeaks();
     renderChart();
+    renderActorsChart();
     renderBreachTimeline();
+    if (hashId) setTimeout(() => focusHashCard(hashId), 80);
+
+    // Delegated clicks: evidence thumbnails, share buttons, actor bars
+    document.getElementById('leaksContainer').addEventListener('click', function(e) {
+        const th = e.target.closest('.ev-thumb');
+        if (th) {
+            const l = leaks.find(x => x.id === th.dataset.leak);
+            if (l) openEvidenceOverlay(l.evidenceImages, parseInt(th.dataset.i, 10));
+            return;
+        }
+        const sh = e.target.closest('.share-btn');
+        if (sh) copyLeakLink(sh.dataset.id, sh);
+    });
+    document.getElementById('actorsChart').addEventListener('click', function(e) {
+        const bar = e.target.closest('.actor-bar');
+        if (bar) searchActor(bar.dataset.actor);
+    });
 
     // Back to top button visibility
     const backToTop = document.getElementById('backToTop');
     window.addEventListener('scroll', function() {
-        if (window.scrollY > 300) {
-            backToTop.classList.add('visible');
-        } else {
-            backToTop.classList.remove('visible');
-        }
+        backToTop.classList.toggle('visible', window.scrollY > 300);
     });
 });
