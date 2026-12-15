@@ -4,6 +4,15 @@ let searchQuery = '';
 let currentSort = 'date-desc';
 let currentView = 'grid'; // 'grid' | 'timeline'
 
+// Privacy-friendly analytics (GoatCounter): custom events; silently ignored if the script is blocked/not loaded
+function trackEvent(path, title) {
+    try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+            window.goatcounter.count({ path: path, title: title || path, event: true });
+        }
+    } catch (e) {}
+}
+
 function toggleSection(id) {
     const section = document.getElementById('section' + id.charAt(0).toUpperCase() + id.slice(1));
     if (!section) return;
@@ -37,6 +46,7 @@ function toggleTheme() {
     document.getElementById('themeToggle').textContent = isLight ? '☽' : '☀';
     document.documentElement.style.setProperty('--sb-track', isLight ? '#d0d6e4' : '#0d0f14');
     try { localStorage.setItem('bgdl-theme', isLight ? 'light' : 'dark'); } catch(e) {}
+    trackEvent('theme/' + (isLight ? 'light' : 'dark'), 'Theme: ' + (isLight ? 'light' : 'dark'));
 }
 
 // Format date from YYYY-MM-DD / YYYY-MM / YYYY to DD/MM/YYYY
@@ -127,7 +137,9 @@ const translations = {
         howText: 'Every entry is curated by hand from publicly visible sources such as ransomware leak sites, underground forums and news reports. Each card links to its original source, lists the threat actor, date and, where known, the number of records and the types of data exposed. The full dataset is available as an open JSON feed.',
         contributeTitle: 'Contribute',
         contributeText: 'Know about a leak that is missing, or spotted a mistake? Report it through our public form. Please share only public information about the incident, never the stolen data itself.',
-        contributeBtn: 'Report a leak'
+        contributeBtn: 'Report a leak',
+        privacyTitle: 'Privacy',
+        privacyText: 'This site uses GoatCounter, a free and open-source, privacy-friendly analytics tool. It sets no cookies, does not track you across sites and stores no personal data. We only see aggregate page views, referrers, countries and the search terms typed into the search box, which helps us improve the database.'
     },
     bg: {
         mainTitle: 'ИЗТИЧАНЕ НА ДАННИ В БЪЛГАРИЯ',
@@ -207,7 +219,9 @@ const translations = {
         howText: 'Всеки запис се подготвя ръчно от публично достъпни източници — сайтове на рансъмуер групи, подземни форуми и новини. Всяка карта води към оригиналния източник и показва извършителя, датата и, когато е известно, броя записи и вида изложени данни. Целият набор от данни е достъпен като отворен JSON файл.',
         contributeTitle: 'Участвай',
         contributeText: 'Знаете за изтичане, което липсва, или сте открили грешка? Подайте сигнал чрез публичната форма. Моля, споделяйте само публична информация за инцидента, никога самите откраднати данни.',
-        contributeBtn: 'Подай изтичане'
+        contributeBtn: 'Подай изтичане',
+        privacyTitle: 'Поверителност',
+        privacyText: 'Този сайт използва GoatCounter — безплатен инструмент с отворен код за анализ, съобразен с поверителността. Не използва бисквитки, не ви проследява между сайтове и не съхранява лични данни. Виждаме само обобщени посещения, източници, държави и термините, търсени в полето за търсене, което ни помага да подобряваме базата данни.'
     }
 };
 
@@ -294,6 +308,7 @@ function normalizeAndExpandSectors(rawSectorString) {
 function toggleLanguage() {
     currentLang = currentLang === 'en' ? 'bg' : 'en';
     try { localStorage.setItem('bgdl-lang', currentLang); } catch (e) {}
+    trackEvent('lang/' + currentLang, 'Language: ' + currentLang);
     updateTranslations();
 }
 
@@ -305,7 +320,7 @@ const TEXT_KEYS = [
     'navLeaks', 'navStats', 'navAbout', 'footerNote',
     'statsPageEyebrow', 'statsPageTitle', 'statsPageSubtitle',
     'aboutEyebrow', 'aboutTitle', 'aboutSubtitle', 'purposeTitle', 'purposeP1', 'purposeP2',
-    'howTitle', 'howText', 'contributeTitle', 'contributeText', 'contributeBtn',
+    'howTitle', 'howText', 'contributeTitle', 'contributeText', 'contributeBtn', 'privacyTitle', 'privacyText',
     'disclaimerTitle', 'disclaimerText'
 ];
 // element id -> translation key, where they differ
@@ -367,6 +382,10 @@ function updateCounters() {
 
 function handleSearch() {
     searchQuery = document.getElementById('searchInput').value.toLowerCase();
+    clearTimeout(handleSearch._t);
+    handleSearch._t = setTimeout(function () {
+        if (searchQuery.length >= 3) trackEvent('search/' + searchQuery.slice(0, 60), 'Search: ' + searchQuery.slice(0, 60));
+    }, 1500);
     renderLeaks();
 }
 
@@ -924,6 +943,7 @@ function copyLeakLink(id, btn) {
     const url = window.location.href.split('#')[0].split('?')[0] + '#' + id;
     const done = () => {
         showToast(translations[currentLang].linkCopied);
+        trackEvent('share/' + id, 'Share: ' + id);
         if (btn) { btn.classList.add('copied'); setTimeout(() => btn.classList.remove('copied'), 1500); }
     };
     if (navigator.clipboard && window.isSecureContext) {
@@ -990,6 +1010,13 @@ document.addEventListener('DOMContentLoaded', function() {
             if (l) openEvidenceOverlay(l.evidenceImages, parseInt(th.dataset.i, 10));
             return;
         }
+        const out = e.target.closest('.source-link, .archive-link');
+        if (out) {
+            const card = out.closest('.leak-card');
+            const id = card ? card.id.replace('leak-', '') : '';
+            trackEvent((out.classList.contains('archive-link') ? 'archive-click/' : 'source-click/') + id, 'Outbound: ' + id);
+            return;
+        }
         const sh = e.target.closest('.share-btn');
         if (sh) copyLeakLink(sh.dataset.id, sh);
     });
@@ -997,6 +1024,10 @@ document.addEventListener('DOMContentLoaded', function() {
     if (actors) actors.addEventListener('click', function(e) {
         const bar = e.target.closest('.actor-bar');
         if (bar) searchActor(bar.dataset.actor);
+    });
+
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.report-btn')) trackEvent('report-leak', 'Click: Report a leak');
     });
 
     // Back to top button visibility
