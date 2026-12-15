@@ -520,6 +520,7 @@ function toggleTimelineMore(btn) {
 }
 
 function getLastUpdated() {
+    if (typeof LAST_UPDATED !== 'undefined' && LAST_UPDATED) return LAST_UPDATED;
     const dates = leaks
         .filter(l => l.date && l.date !== 'Unknown' && l.date.trim() !== '' && /^\d{4}/.test(l.date))
         .map(l => l.date);

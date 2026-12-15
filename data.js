@@ -2,6 +2,9 @@
 // This file replaces the previous data/data.txt file
 // All leak information is now stored as JavaScript objects
 
+// Date the database was last updated (YYYY-MM-DD) - update whenever leaks are added
+const LAST_UPDATED = "2026-12-15";
+
 const leaks = [
     {
         name: "STENIK Group",
