@@ -48,4 +48,13 @@ const leaks = ${JSON.stringify(leaks, null, 4)};
 `);
 const sm = path.join(root, 'sitemap.xml');
 if (fs.existsSync(sm)) fs.writeFileSync(sm, fs.readFileSync(sm, 'utf8').replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${data.lastUpdated}</lastmod>`));
+// Cache-busting: stamp content hashes on the asset URLs in index.html
+const crypto = require('crypto');
+const idx = path.join(root, 'index.html');
+let html = fs.readFileSync(idx, 'utf8');
+['style.css', 'data.js', 'app.js'].forEach(f => {
+    const h = crypto.createHash('md5').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
+    html = html.replace(new RegExp(`(["'])${f.replace('.', '\\.')}(\\?v=[a-f0-9]+)?(["'])`), `$1${f}?v=${h}$3`);
+});
+fs.writeFileSync(idx, html);
 console.log(`Built data.js: ${leaks.length} leaks, lastUpdated ${data.lastUpdated}`);
